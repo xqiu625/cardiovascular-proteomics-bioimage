@@ -13,6 +13,8 @@ that line into an explicitly cardiovascular / thrombo-inflammation framing, and 
 mass-spectrometry platelet-proteome layer** so the transcriptional findings are read alongside the
 functional proteome.
 
+![Graphical abstract](case_study/figures/fig0_graphical_abstract.png)
+
 ## Results at a glance
 
 Full analysis pipeline executed end-to-end on real public data (SLURM/HPC cluster); the complete
