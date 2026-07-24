@@ -38,6 +38,71 @@ molecular data**, and the plaque remodeling signature **replicates across both g
 ![RNA–protein concordance](case_study/figures/fig3_rna_protein_concordance.png)
 *Spearman ρ = 0.49 (Pearson 0.40) — within the expected single-cell-RNA vs bulk-proteome range.*
 
+---
+
+## Mathematical Methods
+
+### 1. Pseudobulk Aggregation and Cross-Omics Concordance (A3)
+
+The single-cell transcriptome is summarized as a pseudobulk profile — mean log-normalized expression per gene over QC-passing platelets:
+
+$$\bar{x}_g = \frac{1}{n}\sum_{i=1}^{n} \tilde{x}_{ig}, \qquad \tilde{x}_{ig} = \log\!\left(1 + 10^{4} \cdot \frac{x_{ig}}{\sum_{g'} x_{ig'}}\right),$$
+
+then joined to the integrated PaxDb platelet proteome $\{y_g\}$ (ppm abundances) on HGNC symbols over 6,902 shared genes. Concordance is measured at two levels. **Pearson** on the (log) abundances captures linear agreement,
+
+$$r = \frac{\sum_{g} (x_g - \bar{x})(y_g - \bar{y})}{\sqrt{\sum_{g} (x_g - \bar{x})^2}\ \sqrt{\sum_{g} (y_g - \bar{y})^2}},$$
+
+while **Spearman** is Pearson's coefficient computed on ranks, making it invariant to any monotone re-scaling of either assay:
+
+$$\rho = r\big(\mathrm{rk}(\mathbf{x}),\, \mathrm{rk}(\mathbf{y})\big) = 1 - \frac{6 \sum_{g} d_g^{2}}{G(G^{2} - 1)}, \qquad d_g = \mathrm{rk}(x_g) - \mathrm{rk}(y_g).$$
+
+Observed: $\rho = 0.491$, $r = 0.401$ ($p \approx 0$) — squarely within the range typically reported for single-cell-RNA vs bulk-proteome comparisons; for the anucleate platelet, where translation is constrained, a partial transcript→protein mapping is the expectation, not the exception.
+
+### 2. Spatial Graph and Neighborhood Enrichment (A5)
+
+Coordinates are converted pixel→micron ($\times\, 0.2125$, the Xenium pixel size). Each tissue section $s$ is modeled as its own proximity graph $\mathcal{G}_s = (\mathcal{V}_s, \mathcal{E}_s)$ from a **Delaunay triangulation** of cell centroids (`library_key=section`), so by construction no edges cross section boundaries. For a cell-type pair $(a, b)$, let $N_{ab}$ count graph edges between types $a$ and $b$; significance against spatial randomness comes from label permutation:
+
+$$Z_{ab} = \frac{N_{ab} - \mathbb{E}_{0}[N_{ab}]}{\operatorname{sd}_{0}(N_{ab})},$$
+
+with $\mathbb{E}_0$, $\operatorname{sd}_0$ taken over permutations of the cell-type labels. Condition contrasts are differences of enrichment scores,
+
+$$\Delta z_{ab} = z_{ab}^{\,\text{Plaque}} - z_{ab}^{\,\text{Control}},$$
+
+which is what reveals the plaque's reorganization into **homotypic patches** (VSMC–VSMC $\Delta z \approx +189$, Mac–Mac $+183$, Neutrophil–Neutrophil $+122$) alongside the collapse of healthy Macrophage–VSMC intermixing ($\Delta z \approx -216$). The same contrast restricted to plaque sections (symptomatic − asymptomatic) isolates the macrophage-centred inflammatory interface of culprit lesions.
+
+### 3. Point-Pattern Analysis: Ripley's K and L
+
+Per-cell-type spatial clustering is quantified against complete spatial randomness (CSR). For $n$ points in a window of area $A$ with intensity $\lambda = n/A$:
+
+$$K(r) = \lambda^{-1}\, \mathbb{E}\big[\#\{\text{points within distance } r \text{ of a typical point}\}\big], \qquad \hat{K}(r) = \frac{A}{n(n-1)} \sum_{i \neq j} w_{ij}\, \mathbb{1}\!\left[d_{ij} \leq r\right],$$
+
+where $w_{ij}$ is the edge correction for pairs near the window boundary. Besag's variance-stabilized transform centers CSR at zero:
+
+$$L(r) = \sqrt{\frac{K(r)}{\pi}} - r, \qquad L(r) \begin{cases} > 0 & \text{clustering at scale } r,\\ = 0 & \text{CSR},\\ < 0 & \text{regularity}. \end{cases}$$
+
+### 4. Composition and Anatomical Gradients
+
+Cell-type composition per condition/compartment is the simplex vector $p_c = n_c / \sum_{c'} n_{c'}$ — recovering the classic macrophage/foam-cell expansion ($\sim\!7\% \to 34\%$) with reciprocal loss of contractile VSMC ($\sim\!81\% \to 47\%$). The necrotic-core gradient bins composition by the signed distance field $d(\mathbf{x}, \partial\,\mathrm{NC})$ to the core boundary, showing macrophages peaking in a rim $\sim$100–200 µm around the core with reciprocal VSMC exclusion.
+
+### 5. Leakage-Controlled Machine Learning (A2)
+
+Severity/outcome models are evaluated under **patient-stratified grouped cross-validation** (StratifiedGroupKFold): folds preserve the class ratio while keeping donors disjoint,
+
+$$\mathcal{G}_{\text{train}} \cap \mathcal{G}_{\text{test}} = \varnothing \quad \text{at donor level},$$
+
+so no patient's cells can inflate the estimate. Classifiers: gradient-boosted trees (regularized second-order objective, closed-form leaf weights $w_j^{*} = -G_j / (H_j + \lambda)$) and a deep neural network (softmax cross-entropy). Reported metric: AUC $= P(s_i > s_j \mid y_i = 1, y_j = 0)$, mean ± sd over 5 donor-disjoint folds.
+
+**Honest result** (acute-MI platelet cohort, small donor count):
+
+| Model | AUC (5-fold, donor-disjoint) |
+|-------|:---:|
+| XGBoost | 0.498 ± 0.076 |
+| DNN | 0.426 ± 0.029 |
+
+At-chance performance under a leakage-free protocol is itself the methodological point: with single-digit donor counts and patient-level splitting, the honest generalization estimate is near 0.5 — pooled-cell CV would manufacture spurious skill by letting donor-specific signatures leak across folds. This stage serves as a small-N methodology demonstration; the biologically productive arms of the project are A3 and A5.
+
+---
+
 ## Strategic framing (see `docs/decisions.md`)
 - **Cardiovascular, not obesity.** Platelets are a cardiovascular cell type (thrombosis,
   endotheliopathy, platelet-leukocyte/endothelial crosstalk); the IJMS 2024 paper already lands
