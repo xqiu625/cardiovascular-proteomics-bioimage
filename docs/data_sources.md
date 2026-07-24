@@ -85,9 +85,9 @@ the paper. Accessions cross-checked against the author repo
 
 ## 4. SPATIAL / IMAGING — human cardiovascular tissue (OPTIONAL Aim A5)
 Added 2026-07-24. This arm is **optional scope expansion**: it shifts from platelet-centric to
-cardiovascular *tissue* and exists to build **bioimage / spatial-single-cell** skill
-(segmentation, registration, spatial statistics) — spatial methods that the platelet
-sequencing/MS data do NOT cover. **Key distinction below: which datasets actually ship
+cardiovascular *tissue* and adds a **bioimage / spatial-single-cell** methodological layer
+(segmentation, registration, spatial statistics) that the platelet sequencing/MS data do NOT
+cover. **Key distinction below: which datasets actually ship
 segmentation-relevant IMAGES vs which give spot-matrix `.h5ad` only.**
 
 ### 4a. Ships segmentation-relevant images (image-bearing datasets)
