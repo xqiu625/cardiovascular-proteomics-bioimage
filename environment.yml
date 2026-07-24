@@ -1,0 +1,29 @@
+# 302038 conda environment (platelet single-cell + proteome). On HPCC the existing
+# single-cell env (scgpt/scanpy stack) already satisfies most of these; this file is
+# for fresh local setups. Seurat/R steps run under the lab R env on HPCC.
+name: platelet-cv
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.10
+  - numpy>=1.24
+  - pandas>=2.0
+  - scipy>=1.10
+  - scikit-learn>=1.2
+  - scanpy>=1.9
+  - anndata>=0.9
+  - leidenalg
+  - xgboost>=1.7
+  - statsmodels
+  - matplotlib>=3.6
+  - seaborn
+  - pyyaml>=6.0
+  - pytest>=7.0
+  - pip
+  - pip:
+      - torch>=2.0        # DNN severity model + any FM embedding step
+      - pyteomics         # mass-spec proteomics parsing (A3)
+      - squidpy           # spatial statistics (A5)
+      - spatialproteomics # multiplexed-imaging toolbox (A5/A6; Meyer-Bender 2026)
+      # - cellpose        # segmentation (A5; heavy — install when running Stage 08)

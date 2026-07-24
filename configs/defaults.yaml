@@ -1,0 +1,41 @@
+# 302038 default parameters. Overlaid by configs/local.yaml or configs/hpcc.yaml.
+# Environment-specific paths live in the env files; scientific parameters live here.
+
+random_seed: 42
+
+# Stage 01 — ingest + QC of platelet single-cell cohorts
+qc:
+  min_genes: 200
+  max_pct_mito: 20
+  min_cells: 3
+  # platelet-identity gate (keep PPBP/PF4/ITGA2B-high, deplete leukocyte contaminants)
+  platelet_markers: [PPBP, PF4, ITGA2B, GP9, TUBB1]
+  leukocyte_markers: [PTPRC, CD3E, CD14, CD19, NKG7]
+
+# Stage 02 — integration / batch correction across cohorts
+integration:
+  method: harmony            # harmony | scvi | bbknn (record which per run)
+  batch_key: sample
+  n_pcs: 30
+
+# Stage 03 — subpopulation identification
+clustering:
+  resolution: 0.6
+  annotate_against: ijms2024_subpops   # anchor to the 21-consensus-marker set
+
+# Stage 04 — ML severity/outcome (extends IJMS 2024 DNN + XGBoost)
+ml:
+  models: [xgboost, dnn]
+  target: outcome            # severity | outcome
+  cv: patient_stratified_group_kfold   # donor-level splits (no cell-level leakage)
+  n_splits: 5
+
+# Stage 05/06 — mass-spec platelet proteome + transcriptome-proteome integration
+proteome:
+  normalization: median      # log2 + median-centering of protein intensities
+  min_valid_fraction: 0.5    # feature kept if quantified in >= this fraction of samples
+  impute: knn                # missing-value strategy (record per run)
+
+outputs:
+  overwrite: false
+  save_manifest: true

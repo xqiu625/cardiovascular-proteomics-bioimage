@@ -1,0 +1,2 @@
+dataset,n_input,n_after_qc,n_platelet_gated,platelet_fraction,out
+SC-MI-GSE269269,95621,92565,3181,0.034365040782153085,/bigdata/godziklab/shared/Xinru/302038/data/interim/SC-MI-GSE269269.qc.h5ad

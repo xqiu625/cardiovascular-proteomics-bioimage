@@ -1,0 +1,7 @@
+# 302038 local overrides (laptop). Small subsets + local paths for plumbing runs.
+env: local
+paths:
+  data_root: data
+  results_root: results
+compute:
+  n_jobs: 4

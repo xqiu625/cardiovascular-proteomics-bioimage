@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platelet-cv"
+version = "0.1.0"
+description = "302038 — Platelet single-cell + proteome atlas in cardiovascular / thrombo-inflammatory disease"
+authors = [{ name = "Xinru Qiu" }, { name = "Adam Godzik" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.2", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+singlecell = ["scanpy>=1.9", "anndata>=0.9", "leidenalg"]
+ml = ["xgboost>=1.7", "torch>=2.0"]
+proteomics = ["pyteomics"]
+spatial = ["spatialproteomics", "squidpy", "spatialdata", "cellpose"]  # A5/A6 imaging arm
+reporting = ["matplotlib>=3.6", "seaborn"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

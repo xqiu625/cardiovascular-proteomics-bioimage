@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# OS
+.DS_Store
+
+# Logs + run artifacts (keep .gitkeep, manifests, small JSON/CSV results)
+logs/*
+!logs/.gitkeep
+scripts/*/results/*run_log*.txt
+scripts/*/results/*merge_log.txt
+
+# Large / regenerable data — keep the layer dirs, not their contents
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+!data/*/.gitkeep
+
+# Figures: track vector (PDF/SVG), gitignore bulky rasters (regenerable from CSV)
+figures/*.png
+submission/figures/*.png
+submission/figures/*.tiff
+# keep tracked: submission/figures/*.pdf and the *.manifest.json sidecars
+
+# LaTeX build artifacts (manuscript compiled in Overleaf)
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.xdv
+
+notebooks/*-checkpoint.ipynb
+
+# Per-config trap checkpoints (intermediates; merged JSON + CSVs are the tracked artifacts)
+trap_*_cfg*.json
+manifest_trap_cfg*.json
+# Per-config scaled-CCTL-R checkpoints (intermediates; merged JSON + CSVs are tracked)
+cctl_r_*_cfg*.json
+manifest_cctl_r_cfg*.json
+
+# AAAI LaTeX build artifacts (regenerable via build_aaai_tex.sh)
+submission/manuscript_aaai.aux
+submission/manuscript_aaai.bbl
+submission/manuscript_aaai.blg
+submission/manuscript_aaai.log
+submission/manuscript_aaai.out
+
+# causaltrap package build artifacts
+causaltrap/**/*.egg-info/
+causaltrap/**/__pycache__/
+causaltrap/build/
+causaltrap/dist/
+submission/supplementary_aaai.aux
+submission/supplementary_aaai.log
+submission/supplementary_aaai.blg
+submission/supplementary_aaai.bbl
+submission/supplementary_aaai.out
