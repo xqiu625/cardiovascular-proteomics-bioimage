@@ -138,5 +138,5 @@ docs/               data sources, data contracts, pipeline index, experiment log
 
 ## Author
 
-**Xinru Qiu** — UC San Diego, Godzik Lab
-📧 xqiu@ucsd.edu · 🐙 [@xqiu625](https://github.com/xqiu625)
+**Xinru Qiu** — UCR School of Medicine
+📧 xinru.qiu@ucr.edu · xinru.reina.qiu@gmail.com · 🐙 [@xqiu625](https://github.com/xqiu625)
