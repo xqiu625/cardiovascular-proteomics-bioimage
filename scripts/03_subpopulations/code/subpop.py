@@ -22,19 +22,18 @@ def main() -> int:
     resdir = Path(__file__).resolve().parents[1] / "results"
     resdir.mkdir(parents=True, exist_ok=True)
 
-    adata = ad.read_h5ad(droot / "processed" / f"{args.dataset}.integrated.h5ad")
-    print(f"[Stage 03] {args.dataset}: {adata.n_obs} cells")
-    adata = cluster(adata, cfg)
-    n_clusters = adata.obs["subpop"].nunique()
-    print(f"  leiden subpopulations: {n_clusters}")
-    markers = rank_markers(adata, "subpop")
-    markers.to_csv(resdir / f"{args.dataset}_markers.csv", index=False)
-    comp = composition_table(adata.obs["subpop"], adata.obs["condition"])
-    comp.to_csv(resdir / f"{args.dataset}_composition.csv")
+    source = droot / "processed" / f"{args.dataset}.integrated.h5ad"
     out = droot / "processed" / f"{args.dataset}.annotated.h5ad"
-    adata.write_h5ad(out)
-    print("  composition (condition x subpop fraction):")
-    print(comp.round(3).to_string())
+    marker_csv = resdir / f"{args.dataset}_markers.csv"
+    comp_csv = resdir / f"{args.dataset}_composition.csv"
+    from platelet_cv.outputs import publish_run, verify_manifest
+    with publish_run([out, marker_csv, comp_csv], cfg, [source, source.with_suffix(".manifest.json")],
+                     resdir / f"{args.dataset}.manifest.json") as staged:
+        verify_manifest(source.with_suffix(".manifest.json"), required_output=source)
+        adata = cluster(ad.read_h5ad(source), cfg)
+        rank_markers(adata, "subpop").to_csv(staged[marker_csv], index=False)
+        composition_table(adata.obs["subpop"], adata.obs["condition"]).to_csv(staged[comp_csv])
+        adata.write_h5ad(staged[out])
     print(f"  wrote markers/composition CSVs + {out}")
     return 0
 

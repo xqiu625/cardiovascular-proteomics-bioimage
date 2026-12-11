@@ -24,12 +24,19 @@ def main() -> int:
     resdir = Path(__file__).resolve().parents[1] / "results"
     resdir.mkdir(parents=True, exist_ok=True)
 
-    adata = ad.read_h5ad(droot / "processed" / f"{args.dataset}.integrated.h5ad")
-    rna = pseudobulk_transcriptome(adata)
-    prot = pd.read_csv(args.proteome_csv, index_col=0).iloc[:, 0]
-    merged, stats = rna_protein_concordance(rna, prot)
-    merged.to_csv(resdir / f"{args.dataset}_rna_protein.csv")
-    pd.DataFrame([stats]).to_csv(resdir / f"{args.dataset}_concordance_stats.csv", index=False)
+    source = droot / "processed" / f"{args.dataset}.integrated.h5ad"
+    merged_csv = resdir / f"{args.dataset}_rna_protein.csv"
+    stats_csv = resdir / f"{args.dataset}_concordance_stats.csv"
+    from platelet_cv.outputs import publish_run, verify_manifest
+    with publish_run([merged_csv, stats_csv], cfg, [source, source.with_suffix(".manifest.json"), args.proteome_csv, Path(args.proteome_csv).with_suffix(".manifest.json")],
+                     resdir / f"{args.dataset}.manifest.json") as staged:
+        verify_manifest(source.with_suffix(".manifest.json"), required_output=source)
+        verify_manifest(Path(args.proteome_csv).with_suffix(".manifest.json"), required_output=args.proteome_csv)
+        rna = pseudobulk_transcriptome(ad.read_h5ad(source))
+        prot = pd.read_csv(args.proteome_csv, index_col=0).iloc[:, 0]
+        merged, stats = rna_protein_concordance(rna, prot)
+        merged.to_csv(staged[merged_csv])
+        pd.DataFrame([stats]).to_csv(staged[stats_csv], index=False)
     print(f"[Stage 06] {args.dataset}: RNA-protein concordance on {stats['n_genes']} shared genes")
     print(f"  Spearman r = {stats.get('spearman_r'):.3f} | Pearson r = {stats.get('pearson_r'):.3f}")
     print(f"  wrote {resdir}/{args.dataset}_rna_protein.csv + _concordance_stats.csv")

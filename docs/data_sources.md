@@ -1,3 +1,5 @@
+> Historical candidate registry. This file contains planning notes, not a list of completed analyses. Current input contracts and evidence status are in [data_contracts.md](data_contracts.md) and [claim_traceability.md](claim_traceability.md). Historical "used in runs" notes below lack original run manifests. The retained PaxDb-derived CSV has 7,931 rows; the older 7,930 claim was not independently recovered from raw data.
+
 # 302038 — Data Sources (candidate public datasets)
 
 Registered 2026-07-24. **Only datasets with a real, verifiable accession + citation are listed as
@@ -123,7 +125,7 @@ segmentation-relevant IMAGES vs which give spot-matrix `.h5ad` only.**
 
 ### A3 proteome — PaxDb v6 integrated human platelet proteome
 - URL: https://www.pax-db.org/downloads/latest/datasets/9606/9606-PLATELET-integrated.txt
-- 7,930 proteins; tab-delimited; columns = gene_name (HGNC symbol), string_external_id, abundance (ppm).
+- Historical note reported 7,930 proteins; retained processed CSV has 7,931 rows, raw count unverified. Tab-delimited; columns = gene_name (HGNC symbol), string_external_id, abundance (ppm).
 - 11 `#`-comment lines to skip. Integrated weighted average across platelet MS studies (Kim 2014, PXD045535, PXD008119, Martens 2005). ppm = relative abundance, ideal for RNA-vs-protein concordance.
 - Note: Burkhart 2012 copies/platelet supplement is browser-only (ASH Cloudflare 403); PXD045535/PXD046324 are raw MS only (no processed matrix). PaxDb is the scriptable substitute.
 

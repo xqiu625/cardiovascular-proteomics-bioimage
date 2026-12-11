@@ -36,3 +36,12 @@ def test_load_config_overlays_defaults(tmp_path):
     assert cfg["qc"]["min_genes"] == 200      # from defaults
     assert cfg["qc"]["max_pct_mito"] == 10     # overridden
     assert cfg["env"] == "hpcc"
+
+
+def test_missing_or_non_mapping_config_is_rejected(tmp_path):
+    import pytest
+    with pytest.raises(FileNotFoundError):
+        load_config(tmp_path/'missing.yaml')
+    bad = tmp_path/'bad.yaml'; bad.write_text('[]')
+    with pytest.raises(ValueError, match='mapping'):
+        load_config(bad)

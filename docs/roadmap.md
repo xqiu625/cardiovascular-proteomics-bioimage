@@ -1,3 +1,5 @@
+> Planning/background document. Proposed aims and tools below are not completed results. The current implemented scope and pending reruns are recorded in [pipeline_index.md](pipeline_index.md).
+
 # 302038 Roadmap — Platelet CV series
 
 Series follow-up to IJMS 2024 (doi:10.3390/ijms25115941). Status legend: 🔲 planned · 🟡 in progress · 🟢 done.

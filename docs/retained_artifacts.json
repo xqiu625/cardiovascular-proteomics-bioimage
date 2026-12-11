@@ -1,0 +1,300 @@
+{
+  "source_commit": "b33c1a99f797120234e5689a726fa709265ea1a6",
+  "raw_run_provenance": "unavailable",
+  "artifacts": [
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig0_graphical_abstract.pdf",
+      "original_path": "case_study/figures/fig0_graphical_abstract.pdf",
+      "sha256": "f77fcbdba92a23170212f0916625e5f23504f2692158c12899d36a20576d9ebd",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig0_graphical_abstract.png",
+      "original_path": "case_study/figures/fig0_graphical_abstract.png",
+      "sha256": "b0072afe860221f12d960a1ef175caef87683776da547837b6d395108280a12b",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig2_nhood_condition_panel1.png",
+      "original_path": "case_study/figures/fig2_nhood_condition_panel1.png",
+      "sha256": "4c0320586ca605af2a35a9d398bfe836d4079a4a84230b8f2074d46ce8fc4ce9",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig4_symptomatic_delta_panel1.png",
+      "original_path": "case_study/figures/fig4_symptomatic_delta_panel1.png",
+      "sha256": "dae2710945fba604e355c5e867b919c3d8935150561ff2b6e6c3b603bc103230",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig5_ripley_L.png",
+      "original_path": "case_study/figures/fig5_ripley_L.png",
+      "sha256": "ef5a3532a2d93e6bdc2bf04eb0bf53ac6a1e82e48d380b3f4d818ad06e53d993",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig6_crosspanel_replication.png",
+      "original_path": "case_study/figures/fig6_crosspanel_replication.png",
+      "sha256": "678e493c46311f09431c2610e62c6851b9f09930929015ec9adaa37c19ba1cfe",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/case_study/figures/fig8_NC_gradient.png",
+      "original_path": "case_study/figures/fig8_NC_gradient.png",
+      "sha256": "49d3f8bc0d7b4678f67a6c7fbba57bde25bda026e0426cc22798219be5850a20",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/04_ml_severity_outcome/results/SC-MI-GSE269269_auc_summary.csv",
+      "original_path": "scripts/04_ml_severity_outcome/results/SC-MI-GSE269269_auc_summary.csv",
+      "sha256": "1d7b7dc2d605cc80ba2893ddf3547852e7353665c65995a7b0682ebac90618b6",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/04_ml_severity_outcome/results/SC-MI-GSE269269_cv_auc.csv",
+      "original_path": "scripts/04_ml_severity_outcome/results/SC-MI-GSE269269_cv_auc.csv",
+      "sha256": "36692d084d32896432260ca548f10b60e7b3d78512418b69ac650d38b1212e84",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_NC_distance_gradient.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_NC_distance_gradient.csv",
+      "sha256": "4ca6414aaf8e66c026fbfd0e0000c4e0b9f401aa7685f211233b303eb0c2068f",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_delta_Plaque_minus_Control.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_delta_Plaque_minus_Control.csv",
+      "sha256": "90771ecabafc45a5386a8df40eb71b29a5677c6480fdec6e8d2fe564de80f770",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_z_ALL.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_z_ALL.csv",
+      "sha256": "ed00d06cb8303b885608437ff96c0d697d795861f2eb4c282fe605521d3f3c31",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_z_Control.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_z_Control.csv",
+      "sha256": "87329ceef92d660257c8ee99339a5b31e4914f544df92cd1acd5b0848163b67d",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_z_Plaque.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_nhood_z_Plaque.csv",
+      "sha256": "e9b2a75625d12cace1a526cd6f687dbf578d9c3dcc69f3caf6d8691b6232e0e0",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_ripleyL_Panel1_P9_Pl.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_ripleyL_Panel1_P9_Pl.csv",
+      "sha256": "7291965b161a9739d373471cb706b63d3a69bd1647758e328752e8552ec516b9",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_delta_sympt._minus_asympt..csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_delta_sympt._minus_asympt..csv",
+      "sha256": "f78972ee5f1f7252fec3d185a96850e2e513cab04c86bfa3f72ff80463a449e9",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_z_ALL.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_z_ALL.csv",
+      "sha256": "e9b2a75625d12cace1a526cd6f687dbf578d9c3dcc69f3caf6d8691b6232e0e0",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_z_asympt..csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_z_asympt..csv",
+      "sha256": "afb42127bd7f07b09142f940c4d28f993d0b469daa7b75fbd19c4d9af73930a5",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_z_sympt..csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_nhood_z_sympt..csv",
+      "sha256": "faa761cd51cba3e1c5b6fbc6a78040d904d7bdb2c66489158bbb9fafb85affe4",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_ripleyL_Panel1_P9_Pl.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_ripleyL_Panel1_P9_Pl.csv",
+      "sha256": "7291965b161a9739d373471cb706b63d3a69bd1647758e328752e8552ec516b9",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_delta_Plaque_minus_Control.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_delta_Plaque_minus_Control.csv",
+      "sha256": "90771ecabafc45a5386a8df40eb71b29a5677c6480fdec6e8d2fe564de80f770",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_z_ALL.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_z_ALL.csv",
+      "sha256": "ed00d06cb8303b885608437ff96c0d697d795861f2eb4c282fe605521d3f3c31",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_z_Control.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_z_Control.csv",
+      "sha256": "87329ceef92d660257c8ee99339a5b31e4914f544df92cd1acd5b0848163b67d",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_z_Plaque.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_nhood_z_Plaque.csv",
+      "sha256": "e9b2a75625d12cace1a526cd6f687dbf578d9c3dcc69f3caf6d8691b6232e0e0",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_ripleyL_Panel1_P9_Pl.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_ripleyL_Panel1_P9_Pl.csv",
+      "sha256": "7291965b161a9739d373471cb706b63d3a69bd1647758e328752e8552ec516b9",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_delta_Plaque_minus_Control.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_delta_Plaque_minus_Control.csv",
+      "sha256": "8bd6e6e661c505cf433975f8c02b9244327971f6cf9fde6c768eb9a93a9c8ed8",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_z_ALL.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_z_ALL.csv",
+      "sha256": "c536161f2b6073e68f925e0afbcae65d31c52ec75e638d9ddc7c05ff6830edae",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_z_Control.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_z_Control.csv",
+      "sha256": "6c01fdfac473cbc1063d224b8e56ffb340b08d8b347217203e802014ea532051",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_z_Plaque.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_nhood_z_Plaque.csv",
+      "sha256": "296f7fb154cb6b617fa4c50cd584e755c54e07f87af3e3a37d41d93e1c9d767b",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_ripleyL_Panel2_P9_Pl.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_ripleyL_Panel2_P9_Pl.csv",
+      "sha256": "42132c8df730ae7f3c9e8d5be57ea4e3a1737b0e9ae8438b319b6fb4df24cfe4",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_delta_sympt._minus_asympt..csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_delta_sympt._minus_asympt..csv",
+      "sha256": "144bc5a141ee8ebecd490e093b25f511c4784c1079d9e9fe29f4790a7e64bec8",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_ALL.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_ALL.csv",
+      "sha256": "296f7fb154cb6b617fa4c50cd584e755c54e07f87af3e3a37d41d93e1c9d767b",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_asympt..csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_asympt..csv",
+      "sha256": "c7ec4e51324a87d37fe7ab539c7ae4ba03f91d168c7166ff7f6d7c6db2e9e9d4",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_sympt..csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_sympt..csv",
+      "sha256": "078f2fec21236e1d3c1611998ed41a304bff0517cfc691561bf4f208e0ab2d31",
+      "status": "withdrawn"
+    },
+    {
+      "path": "archive/pre_review_b33c1a9/scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_ripleyL_Panel2_P9_Pl.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_ripleyL_Panel2_P9_Pl.csv",
+      "sha256": "42132c8df730ae7f3c9e8d5be57ea4e3a1737b0e9ae8438b319b6fb4df24cfe4",
+      "status": "withdrawn"
+    },
+    {
+      "path": "case_study/figures/fig7_composition_by_subregion.png",
+      "original_path": "case_study/figures/fig7_composition_by_subregion.png",
+      "sha256": "7c01eb2f87c3648d64521e76713e9a20f3dc2175169071591ffd2daed5844b25",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "case_study/figures/fig9_spatial_map_P9.png",
+      "original_path": "case_study/figures/fig9_spatial_map_P9.png",
+      "sha256": "3a595bf313cb0b876dabfd7e819682bfa9e17f64cbf12713c1ba32ce891f86dc",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/01_ingest_qc/results/qc_summary.csv",
+      "original_path": "scripts/01_ingest_qc/results/qc_summary.csv",
+      "sha256": "d362033b20aa45b1852bc31d8a77ec35cde090f0b094577f009ece14eb207bfc",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/03_subpopulations/results/SC-MI-GSE269269_composition.csv",
+      "original_path": "scripts/03_subpopulations/results/SC-MI-GSE269269_composition.csv",
+      "sha256": "15c2edaaf63d22625d484944cf34660e9ecab8ebdb96b0e7833f767e338238ac",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/03_subpopulations/results/SC-MI-GSE269269_markers.csv",
+      "original_path": "scripts/03_subpopulations/results/SC-MI-GSE269269_markers.csv",
+      "sha256": "648c3ad1ea4866d4af5c7c5c287630cab693c5c2a6fac206cf331b0accdc5886",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/05_proteomics/results/paxdb_platelet_logppm.csv",
+      "original_path": "scripts/05_proteomics/results/paxdb_platelet_logppm.csv",
+      "sha256": "1516aef7d5556b247fa96004eb4e12d2dc73ec40cb560704c5f3346ba7c6f1b5",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/06_transcriptome_proteome/results/SC-MI-GSE269269_concordance_stats.csv",
+      "original_path": "scripts/06_transcriptome_proteome/results/SC-MI-GSE269269_concordance_stats.csv",
+      "sha256": "eb94df098983b6315c5aecfdb5d20d715953b5d7326e0a12a276444106d21557",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/06_transcriptome_proteome/results/SC-MI-GSE269269_rna_protein.csv",
+      "original_path": "scripts/06_transcriptome_proteome/results/SC-MI-GSE269269_rna_protein.csv",
+      "sha256": "ad6931df718f8ab5b3bdcba294b64caaba22c9aa1b09af8a42ef8149563be787",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_composition_by_condition.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_composition_by_condition.csv",
+      "sha256": "fdce8eda8f4e823f21528813e5ed8c965c4143f3a320bca793a4336adbb3e1ae",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_composition_by_subregion.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_composition_by_subregion.csv",
+      "sha256": "6229bb3d6935d2bee0d3348e5200d7066276c219b5f62487a038137505e531fa",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_composition.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_composition.csv",
+      "sha256": "fdce8eda8f4e823f21528813e5ed8c965c4143f3a320bca793a4336adbb3e1ae",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_composition.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_in_Plaque_symptomatic_composition.csv",
+      "sha256": "a39424a364d0c526c4dd4cd630b34cbe51653f838d24c2b97f9011823a07419a",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_composition.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_condition_composition.csv",
+      "sha256": "403aa4b125883fcd56e28e71c3bc35f690589b1f47c9ce20113fbd763339c3c6",
+      "status": "legacy_descriptive"
+    },
+    {
+      "path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_composition.csv",
+      "original_path": "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_composition.csv",
+      "sha256": "5f806e8ae05a515ddc2f1d713865ee1fcb4458b88b7888f412b040d2fe3ecf93",
+      "status": "legacy_descriptive"
+    }
+  ]
+}

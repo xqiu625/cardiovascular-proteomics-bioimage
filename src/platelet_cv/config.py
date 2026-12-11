@@ -1,26 +1,30 @@
-"""Config loading: overlay configs/defaults.yaml with an env file (local/hpcc)."""
-from __future__ import annotations
+"""Merge the selected environment config over its sibling defaults.yaml."""
 from pathlib import Path
 import yaml
 
 
-def _deep_merge(base: dict, override: dict) -> dict:
+def _deep_merge(base, override):
     out = dict(base)
-    for k, v in (override or {}).items():
-        if isinstance(v, dict) and isinstance(out.get(k), dict):
-            out[k] = _deep_merge(out[k], v)
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = _deep_merge(out[key], value)
         else:
-            out[k] = v
+            out[key] = value
     return out
 
 
-def load_config(config_path: str | Path) -> dict:
-    """Load defaults.yaml (same configs/ dir) then overlay the given env config."""
+def load_config(config_path):
     config_path = Path(config_path)
-    defaults = config_path.parent / "defaults.yaml"
-    cfg: dict = {}
-    if defaults.exists():
-        cfg = yaml.safe_load(defaults.read_text()) or {}
-    if config_path.exists() and config_path.name != "defaults.yaml":
-        cfg = _deep_merge(cfg, yaml.safe_load(config_path.read_text()) or {})
+    if not config_path.is_file():
+        raise FileNotFoundError(config_path)
+    defaults = config_path.parent / 'defaults.yaml'
+    paths = [defaults, config_path] if defaults.is_file() and defaults != config_path else [config_path]
+    cfg = {}
+    for path in paths:
+        values = yaml.safe_load(path.read_text())
+        if values is None:
+            values = {}
+        if not isinstance(values, dict):
+            raise ValueError(f'Config must be a YAML mapping: {path}')
+        cfg = _deep_merge(cfg, values)
     return cfg

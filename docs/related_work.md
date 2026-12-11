@@ -1,3 +1,5 @@
+> Planning/background document. Proposed aims and tools below are not completed results. The current implemented scope and pending reruns are recorded in [pipeline_index.md](pipeline_index.md).
+
 # 302038 — Related Work
 
 ## Anchor for the imaging arm (A5/A6)

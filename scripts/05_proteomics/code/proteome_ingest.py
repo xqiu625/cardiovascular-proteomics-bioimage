@@ -19,12 +19,16 @@ def main() -> int:
     args = ap.parse_args()
     repo = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(repo / "src"))
-    from platelet_cv import read_proteome_table
+    from platelet_cv import load_config, read_proteome_table
+    from platelet_cv.outputs import publish_run
+    cfg = load_config(repo / args.config)
     resdir = Path(__file__).resolve().parents[1] / "results"
     resdir.mkdir(parents=True, exist_ok=True)
-    s = read_proteome_table(args.file, args.gene_col, args.value_col)
-    s.name = "protein_log_abundance"
-    s.to_csv(resdir / args.out)
+    out = (resdir / args.out).resolve()
+    with publish_run([out], cfg, [args.file], out.with_suffix(".manifest.json")) as staged:
+        s = read_proteome_table(args.file, args.gene_col, args.value_col)
+        s.name = "protein_log_abundance"
+        s.to_csv(staged[out])
     print(f"[Stage 05] proteome: {len(s)} genes -> {resdir/args.out}")
     print(s.describe().round(3).to_string())
     return 0

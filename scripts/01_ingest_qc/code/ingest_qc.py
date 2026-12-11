@@ -1,19 +1,16 @@
 #!/usr/bin/env python
-"""Stage 01 — ingest platelet scRNA-seq + QC + platelet-identity gating (SKELETON).
+"""Stage 01 — ingest platelet scRNA-seq + QC + platelet-identity gating.
 
 Reads raw per-dataset AnnData, applies src.platelet_cv.qc.run_qc, writes a QC'd
-AnnData to data/interim/, and appends a QC summary row to results/qc_summary.csv.
+AnnData to data/interim/, and writes a per-dataset QC summary and completion manifest.
 
 Usage:
   python scripts/01_ingest_qc/code/ingest_qc.py --config configs/hpcc.yaml --dataset SC-MI-GSE269269
 
-TODO(data): implement `load_raw(dataset_id, cfg)` per accession. Loaders are dataset-specific
-(GEO processed matrices vs Seurat/AnnData vs 10x mtx) and are added as datasets are promoted
-from docs/data_sources.md -> docs/data_contracts.md. Ground truth = the source publication.
 """
 from __future__ import annotations
 import argparse
-import csv
+import pandas as pd
 import sys
 from pathlib import Path
 
@@ -53,22 +50,20 @@ def main() -> int:
     print(f"           QC params: {cfg.get('qc', {})}")
     print(f"           interim out: {interim}")
     if args.dry_run:
-        print("           --dry-run: not loading data. Implement load_raw() to run for real.")
+        print("           --dry-run: not loading data.")
         return 0
 
-    adata = load_raw(args.dataset, cfg)              # TODO(data)
-    adata, summary = run_qc(adata, cfg)
-    interim.mkdir(parents=True, exist_ok=True)
+    cfg.setdefault("paths", {})["data_root"] = str(interim.parent)
     out_h5ad = interim / f"{args.dataset}.qc.h5ad"
-    adata.write_h5ad(out_h5ad)
-
-    results_csv.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not results_csv.exists()
-    with results_csv.open("a", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["dataset", *summary.keys(), "out"])
-        if write_header:
-            w.writeheader()
-        w.writerow({"dataset": args.dataset, **summary, "out": str(out_h5ad)})
+    results_csv = results_csv.with_name(f"{args.dataset}_qc_summary.csv")
+    inputs = sorted((interim.parent / "raw" / "GSE269269").glob("*.gz"))
+    from platelet_cv.outputs import publish_run
+    with publish_run([out_h5ad, results_csv], cfg, inputs,
+                     out_h5ad.with_suffix(".manifest.json")) as staged:
+        adata, summary = run_qc(load_raw(args.dataset, cfg), cfg)
+        adata.write_h5ad(staged[out_h5ad])
+        pd.DataFrame([{ "dataset": args.dataset, **summary, "out": str(out_h5ad)}]).to_csv(
+            staged[results_csv], index=False)
     print(f"           wrote {out_h5ad}  summary={summary}")
     return 0
 

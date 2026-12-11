@@ -1,27 +1,7 @@
-# 302038 HPCC (UCR SLURM) overrides — mirrors the 302037 convention.
-# Overlays configs/defaults.yaml. CONFIRM/EDIT the paths + env for your account.
+# Copy/edit the data_root for the current cluster before submitting real jobs.
+# Relative paths are resolved from the repository root; no old lab path is assumed.
 env: hpcc
-
-project_root: /bigdata/godziklab/shared/Xinru/302038/302038_git   # where the repo is cloned
-data_root:    /bigdata/godziklab/shared/Xinru/302038/data
-logs_dir:     /bigdata/godziklab/shared/Xinru/302038/logs
-
-environment:
-  # Single-cell + torch stack. 302037 uses cellrank_env; reuse it for Stage 00/01/02.
-  # A5 imaging deps (squidpy/spatialproteomics/cellpose) may need adding to the env later.
-  python_env: /bigdata/godziklab/shared/Xinru/302038/env
-  python_no_user_site: true
-
-paths:                       # consumed by check_env.py / stage orchestrators
-  data_root:    /bigdata/godziklab/shared/Xinru/302038/data
-  results_root: /bigdata/godziklab/shared/Xinru/302038/results
-
-slurm:
-  # CPU stages (01 ingest/QC, 02 integration, 05/06 proteome) -> epyc.
-  # GPU stages (04 DNN/FM, 08 cellpose segmentation) -> partition=gpu, qos=gpu.
-  partition: epyc
-  cpus: 8
-  memory: 32G
-  time: "3-00:00:00"         # max walltime (always use max; short_gpu is 2h only)
+paths:
+  data_root: data
 compute:
-  n_jobs: 16
+  n_jobs: 8

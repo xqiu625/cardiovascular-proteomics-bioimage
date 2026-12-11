@@ -17,10 +17,12 @@ def read_proteome_table(path, gene_col: str, value_col: str, sep=None,
     else:
         if sep is None:
             sep = "\t" if path.endswith((".tsv", ".txt")) else ","
-        df = pd.read_csv(path, sep=sep)
+        df = pd.read_csv(path, sep=sep, comment="#")
     df = df[[gene_col, value_col]].copy()
     df[value_col] = pd.to_numeric(df[value_col], errors="coerce")
     df = df.dropna()
+    if not np.isfinite(df[value_col]).all() or (df[value_col] < 0).any():
+        raise ValueError("Protein abundances must be finite and nonnegative")
     s = df.groupby(gene_col)[value_col].agg(agg)
     return np.log1p(s) if log else s
 
@@ -44,7 +46,6 @@ def rna_protein_concordance(rna, prot):
         return m, {"n_genes": int(len(m)), "spearman_r": float("nan"), "pearson_r": float("nan")}
     sr, sp = spearmanr(m["rna"], m["protein"])
     pr, pp = pearsonr(m["rna"], m["protein"])
-    # discordance = studentized-ish residual of protein ~ rna (rank)
     m = m.sort_values("protein")
     stats = {"n_genes": int(len(m)), "spearman_r": float(sr), "spearman_p": float(sp),
              "pearson_r": float(pr), "pearson_p": float(pp)}

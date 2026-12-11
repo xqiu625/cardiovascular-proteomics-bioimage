@@ -1,0 +1,96 @@
+{
+  "completed_utc": "2026-12-11T20:03:31.805030+00:00",
+  "command": [
+    "scripts/08_spatial_imaging/code/make_figures.py",
+    "--config",
+    "configs/local.yaml",
+    "--overwrite"
+  ],
+  "config": {
+    "random_seed": 42,
+    "qc": {
+      "min_genes": 200,
+      "max_pct_mito": 20,
+      "min_cells": 3,
+      "platelet_markers": [
+        "PPBP",
+        "PF4",
+        "ITGA2B",
+        "GP9",
+        "TUBB1"
+      ],
+      "leukocyte_markers": [
+        "PTPRC",
+        "CD3E",
+        "CD14",
+        "CD19",
+        "NKG7"
+      ]
+    },
+    "integration": {
+      "method": "harmony",
+      "batch_key": "sample",
+      "n_pcs": 30
+    },
+    "clustering": {
+      "resolution": 0.6
+    },
+    "ml": {
+      "n_splits": 5,
+      "n_genes": 2000,
+      "n_pcs": 30
+    },
+    "outputs": {
+      "overwrite": true
+    },
+    "env": "local",
+    "paths": {
+      "data_root": "data"
+    },
+    "compute": {
+      "n_jobs": 4
+    }
+  },
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "git_commit": "b33c1a99f797120234e5689a726fa709265ea1a6",
+  "source_sha256": {
+    "case_study/scripts/generate_fig0_graphical_abstract.py": "e60efd4289d45b329377601fcd83907d1b39fbfc335b1d901c0891cfb5f41147",
+    "scripts/00_setup/check_env.py": "9b4ebc91dce6aec396177b04f605f6a361a082a910058cee1a78d44a3f8fdc52",
+    "scripts/01_ingest_qc/code/ingest_qc.py": "061d0cbf3e4d3d37ec250d6f2838ba635cfd313e5d1a39fdaf072865a5470ea1",
+    "scripts/02_integration/code/integrate.py": "7d52d97fa1017d62dece5a9296ecfba93840435da654850bd8742cbf88b9afcd",
+    "scripts/03_subpopulations/code/subpop.py": "eebb214c176cf4c1b7defd56e5629a2ff0fc72d5b329559e5a28335684c28957",
+    "scripts/04_ml_severity_outcome/code/ml_severity.py": "eb126c80e9dd214f56e2362f4ea63c50c19ea5629ec910d4dee1e362a1a69adc",
+    "scripts/05_proteomics/code/proteome_ingest.py": "0467885988f593e413d6006dfb95d5d31343748ff8dbc4395728d3bb551341ab",
+    "scripts/06_transcriptome_proteome/code/integrate_rna_prot.py": "bbb1d250791d5ae8905e1c8392f55c798e47e2b3aa4194469403ee8eaa93e98e",
+    "scripts/08_spatial_imaging/code/make_figures.py": "3127dff570f1b8c985b46c19cecbdf131432d4c70c8ff79963eba861789c7df7",
+    "scripts/08_spatial_imaging/code/region_analysis.py": "6d6e6300b42c2c4da0ff0ec73090f4236f76b96ea63228140f8652ae8901a73d",
+    "scripts/08_spatial_imaging/code/spatial_imaging.py": "b720d975b25aa9959722dcb18cb955633d951804f77210fd7b10c4c5eae37ca1",
+    "scripts/99_audit/audit.py": "5ac4b8938336cadd82ef5075359118250e5bebd93357fe544e30840d91eee6b7",
+    "src/platelet_cv/__init__.py": "9cab71fb55942424f4947c56989e12cd16c689470d3572fb19337031922c8de1",
+    "src/platelet_cv/cluster.py": "c0f0d644fa5a629b898427d028356081378f394c8e691b7ea1f3010957b9ae5d",
+    "src/platelet_cv/config.py": "d4cf66fde7317b80987591d0f0d2fea22b6d8d498961b4df231048b694f897cb",
+    "src/platelet_cv/integration.py": "f85b2b7fb99d2160761ab59cbbbf0f3893e55bb9102d299e3ddc0fee879fbb72",
+    "src/platelet_cv/io.py": "d2ab7c81bd54046ecfb68b26da5ab68f3c6bb51a5a9c3a64ff76166ab866e1cf",
+    "src/platelet_cv/ml.py": "2359c744749d8427f10acb893bbd593557d84a9d6ca02c946a97715dc3dbc88a",
+    "src/platelet_cv/outputs.py": "ecc03a7c1dbb2fa78d68947729c4b3e71f43703378f0fda0a13c91c230bdf671",
+    "src/platelet_cv/proteome.py": "ef56f483f18ce8ec91aefd08edbc2c600eaa3b3864b96dda76568040b085e8a1",
+    "src/platelet_cv/qc.py": "2340e25d930c0b81c8eacfda7208ac2ded947c729ad291725b826cf0e8d08ef6",
+    "src/platelet_cv/spatial.py": "a189a97206c0e76045988c0c358b3c5057cfd3ee448d464bfe504973c0545e92"
+  },
+  "packages": {
+    "numpy": "2.3.4",
+    "pandas": "3.0.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "inputs_sha256": {
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel1_condition_composition.csv": "fdce8eda8f4e823f21528813e5ed8c965c4143f3a320bca793a4336adbb3e1ae",
+    "scripts/06_transcriptome_proteome/results/SC-MI-GSE269269_rna_protein.csv": "ad6931df718f8ab5b3bdcba294b64caaba22c9aa1b09af8a42ef8149563be787",
+    "scripts/06_transcriptome_proteome/results/SC-MI-GSE269269_concordance_stats.csv": "eb94df098983b6315c5aecfdb5d20d715953b5d7326e0a12a276444106d21557"
+  },
+  "outputs_sha256": {
+    "case_study/figures/fig1_composition_condition.png": "7aa7a412566cb56ce2b016e7e33d7955613cb61d6de68eef01571bf347de7b1c",
+    "case_study/figures/fig3_rna_protein_concordance.png": "cad44e2ea02cf5369c0da0786bb23ee57e1f69ece78797aa2eb9af4e8c67aec9"
+  }
+}

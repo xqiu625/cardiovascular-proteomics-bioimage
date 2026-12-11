@@ -20,3 +20,7 @@ Append-only. One entry per run: date, stage, config, commit, inputs, key result,
   squidpy spatial_stats wrapper). Stage 08 skeleton (spatialproteomics+squidpy; load_spatial TODO).
   Added [spatial] extra (spatialproteomics/squidpy/spatialdata/cellpose). Registered optional Aim A6
   (phenotyping benchmark; classical vs FM). tests/test_spatial.py added; full suite 6/6 passing.
+
+- 2026-12-11 — Reviewed main b33c1a99f797120234e5689a726fa709265ea1a6. Rechecked retained CSV arithmetic and local figure links. Found section-permutation, preprocessing leakage, Ripley interpretation, overwrite, dependency-failure and provenance problems.
+- 2026-12-11 — Corrected implementation and reporting; preserved withdrawn outputs unchanged under archive/pre_review_b33c1a9. Added regression checks and protected output publication with completion manifests. New source hashes distinguish executed code from historical outputs; no old raw-run manifests were fabricated.
+- 2026-12-11 — Checked recorded HPCC data/environment path: absent. No replacement 302038 directory found within depth three under /bigdata/godziklab/shared/Xinru or /bigdata/nairlab/shared/XQiu. Local historical checkout also has no raw/processed data. Full corrected cohort runs remain pending.

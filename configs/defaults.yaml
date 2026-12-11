@@ -14,28 +14,20 @@ qc:
 
 # Stage 02 — integration / batch correction across cohorts
 integration:
-  method: harmony            # harmony | scvi | bbknn (record which per run)
+  method: harmony            # harmony | pca; a requested method must succeed
   batch_key: sample
   n_pcs: 30
 
 # Stage 03 — subpopulation identification
 clustering:
   resolution: 0.6
-  annotate_against: ijms2024_subpops   # anchor to the 21-consensus-marker set
 
-# Stage 04 — ML severity/outcome (extends IJMS 2024 DNN + XGBoost)
+# Stage 04 — cell-level PR/NPR AUC, disjoint donors, training-only features
 ml:
-  models: [xgboost, dnn]
-  target: outcome            # severity | outcome
-  cv: patient_stratified_group_kfold   # donor-level splits (no cell-level leakage)
   n_splits: 5
+  n_genes: 2000
+  n_pcs: 30
 
-# Stage 05/06 — mass-spec platelet proteome + transcriptome-proteome integration
-proteome:
-  normalization: median      # log2 + median-centering of protein intensities
-  min_valid_fraction: 0.5    # feature kept if quantified in >= this fraction of samples
-  impute: knn                # missing-value strategy (record per run)
-
+# All stages publish an input/output checksum manifest on completion.
 outputs:
   overwrite: false
-  save_manifest: true

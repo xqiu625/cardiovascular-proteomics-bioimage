@@ -38,7 +38,7 @@ def run_qc(adata, cfg: dict):
     adata.var["mito"] = adata.var_names.str.upper().str.startswith("MT-")
     sc.pp.calculate_qc_metrics(adata, qc_vars=["mito"], inplace=True, percent_top=None)
     sc.pp.filter_cells(adata, min_genes=qc.get("min_genes", 200))
-    sc.pp.filter_genes(adata, min_cells=qc.get("min_cells", 3))
+    # Keep the feature universe independent of held-out donors; filter genes inside ML folds.
     adata = adata[adata.obs["pct_counts_mito"] <= qc.get("max_pct_mito", 20)].copy()
 
     def _score(markers):
@@ -52,6 +52,7 @@ def run_qc(adata, cfg: dict):
     leu_s = _score(qc.get("leukocyte_markers", []))
     keep = platelet_gate(plt_s, leu_s)
     adata = adata[keep].copy()
+    adata.uns["qc_gene_filter"] = "none_per_cell_qc_v2"
 
     summary = {"n_input": int(n0), "n_after_qc": int(len(keep)),
                "n_platelet_gated": int(keep.sum()),

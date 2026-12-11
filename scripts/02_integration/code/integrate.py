@@ -19,12 +19,13 @@ def main() -> int:
     droot = Path(cfg.get("paths", {}).get("data_root", "data"))
     if not droot.is_absolute():
         droot = repo / droot
-    adata = ad.read_h5ad(droot / "interim" / f"{args.dataset}.qc.h5ad")
-    print(f"[Stage 02] {args.dataset}: {adata.n_obs} cells x {adata.n_vars} genes")
-    adata = integrate(adata, cfg)
+    source = droot / "interim" / f"{args.dataset}.qc.h5ad"
     out = droot / "processed" / f"{args.dataset}.integrated.h5ad"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    adata.write_h5ad(out)
+    from platelet_cv.outputs import publish_run, verify_manifest
+    with publish_run([out], cfg, [source, source.with_suffix(".manifest.json")], out.with_suffix(".manifest.json")) as staged:
+        verify_manifest(source.with_suffix(".manifest.json"), required_output=source)
+        adata = integrate(ad.read_h5ad(source), cfg)
+        adata.write_h5ad(staged[out])
     print(f"  integration={adata.uns['integration']}  wrote {out}")
     return 0
 

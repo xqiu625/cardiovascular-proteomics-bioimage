@@ -1,19 +1,7 @@
-# scripts/ — runnable pipeline stages (thin orchestrators)
+# Runnable stages
 
-Each `NN_stage/` directory is a stage: `code/` (logic), `submit.sh` (SLURM on HPCC),
-and `results/` (stage outputs; compact summaries are scp'd to `../../results/`).
-Numbering encodes dependency order.
+Each stage has `code/`, `submit.sh` where applicable, and `results/`. See the [current pipeline index](../docs/pipeline_index.md) and [exact reproduction commands](../docs/reproduce.md).
 
-| Stage | Purpose | Status |
-|-------|---------|--------|
-| 00_setup | env + data-availability check | planned |
-| 01_ingest_qc | ingest platelet scRNA-seq cohorts + QC | planned |
-| 02_integration | cross-cohort integration + batch correction | planned |
-| 03_subpopulations | clustering, subpopulation ID, annotation | planned |
-| 04_ml_severity_outcome | ML severity/outcome models (extends IJMS 2024) | planned |
-| 05_proteomics | public mass-spec platelet proteome ingest + QC/normalization | planned |
-| 06_transcriptome_proteome | transcriptome-proteome integration | planned |
-| 07_target_prioritization | causal / FM target prioritization (CV targets) | planned |
-| 99_audit | traceability / consistency checks | planned |
+Stage 04 consumes Stage 01 raw QC counts; it must not consume the common Stage 02/03 embedding. Stage 06 consumes Stage 02 normalized expression and Stage 05 protein abundance. Spatial and platelet analyses use different cohorts and are independent branches.
 
-See `docs/pipeline_index.md` for the live stage table.
+Scientific outputs refuse replacement by default and are complete only when their completion manifest verifies. Scripts fail on missing inputs/dependencies rather than treating missing work as success. Archived pre-review results are not inputs to current scripts.

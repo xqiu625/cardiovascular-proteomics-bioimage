@@ -19,3 +19,12 @@ def test_rna_protein_concordance_positive():
     prot = pd.Series({"A": 1.1, "B": 2.2, "C": 2.9, "D": 4.3, "E": 9.0})  # E only in prot
     m, s = rna_protein_concordance(rna, prot)
     assert s["n_genes"] == 4 and s["spearman_r"] > 0.9
+
+
+def test_paxdb_comment_header_and_negative_abundance(tmp_path):
+    f = tmp_path/'paxdb.txt'
+    f.write_text('# source: PaxDb\n# units: ppm\ngene_name\tabundance\nPF4\t100\n')
+    assert read_proteome_table(f, 'gene_name', 'abundance', log=False).loc['PF4'] == 100
+    f.write_text('gene_name\tabundance\nPF4\t-1\n')
+    with pytest.raises(ValueError, match='nonnegative'):
+        read_proteome_table(f, 'gene_name', 'abundance')
