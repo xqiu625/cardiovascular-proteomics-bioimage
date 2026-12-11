@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --job-name=302038_02_integration
+#SBATCH --job-name=platelet_cv_02_integration
 #SBATCH --partition=epyc
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

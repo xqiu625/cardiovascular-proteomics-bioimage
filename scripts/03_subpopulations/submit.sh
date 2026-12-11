@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --job-name=302038_03_subpopulations
+#SBATCH --job-name=platelet_cv_03_subpopulations
 #SBATCH --partition=epyc
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

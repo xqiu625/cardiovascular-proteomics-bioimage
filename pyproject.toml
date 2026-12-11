@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "platelet-cv"
-version = "0.2.0"
+version = "0.3.0"
 description = "Exploratory platelet RNA-protein concordance and vascular spatial analysis"
 authors = [{ name = "Xinru Qiu" }, { name = "Adam Godzik" }]
 requires-python = ">=3.11"
@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.2", "pyyaml>=6.0"
 singlecell = ["scanpy>=1.9", "anndata>=0.9", "leidenalg", "harmonypy"]
 ml = ["xgboost>=1.7", "torch>=2.0"]
 proteomics = ["pyteomics"]
-spatial = ["squidpy==1.8.2"]
+spatial = ["squidpy>=1.8.0"]
 reporting = ["matplotlib>=3.6", "seaborn"]
 dev = ["pytest>=7.0"]
 

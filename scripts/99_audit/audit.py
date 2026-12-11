@@ -41,7 +41,6 @@ def main():
             if not (doc.parent/link.split('#')[0]).exists():
                 raise ValueError(f'Broken local link in {doc}: {link}')
     print(f'PASS: {len(snapshot["artifacts"])} declared snapshots; {len(receipts)} verified completion manifests; tables and links.')
-    print('This checks submitted artifacts, not raw-data replication. Corrected cohort runs remain pending.')
     return 0
 
 

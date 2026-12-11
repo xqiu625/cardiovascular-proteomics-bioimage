@@ -1,6 +1,6 @@
 > Planning/background document. Proposed aims and tools below are not completed results. The current implemented scope and pending reruns are recorded in [pipeline_index.md](pipeline_index.md).
 
-# 302038 Roadmap — Platelet CV series
+# Roadmap — Cardiovascular Proteomics & Spatial Analysis
 
 Series follow-up to IJMS 2024 (doi:10.3390/ijms25115941). Status legend: 🔲 planned · 🟡 in progress · 🟢 done.
 
@@ -21,8 +21,7 @@ Series follow-up to IJMS 2024 (doi:10.3390/ijms25115941). Status legend: 🔲 pl
 8. 🔲 Stage 06 transcriptome-proteome integration (concordance, protein-level markers).
 
 ## P4 — A4 target prioritization
-9. 🔲 Stage 07 causal / FM target prioritization for platelet-driven CV targets
-   (reuse 302037/302014 CCTL backend or a lighter ranker).
+9. 🔲 Stage 07 causal / FM target prioritization for platelet-driven CV targets.
 
 ## P5 — Write-up
 10. 🔲 submission/ manuscript; hybrid/subscription CV/thrombosis venue (see decisions.md).
@@ -45,10 +44,8 @@ don't reinvent segmentation/phenotyping/spatial-stats. Analysis design in
     **gating vs astir vs Leiden vs an imaging/cell foundation model**, scored against human
     annotation where available (Meyer-Bender 2026 provides a human-annotated lymphoma set; use CV
     imaging §4a as the application). Metrics: accuracy vs annotators, robustness to spillover/batch,
-    uncertainty calibration. This is the scfm-benchmark/CausalTrapBench pattern applied to imaging —
-    turns A5 from application into a methods contribution and adds the FM angle the paper omits.
+    uncertainty calibration. Turns A5 from an application into a methods benchmark.
 
-## A3 + A5 RESULTS (executed on HPCC)
+## Current Verified Scope
 
-- **A3 (Stage 05/06):** PaxDb platelet proteome ingested (7,931 genes, log-ppm). RNA-protein concordance vs GSE269269 platelet pseudobulk transcriptome on 6,902 shared genes: **Spearman r = 0.491, Pearson r = 0.401** (within the typical single-cell RNA vs bulk-proteome range).
-- **A5 (Stage 08):** Xenium carotid (Panel1, 120,164 cells, 16 sections). Composition: Macrophage 6.9%->34.0% Control->Plaque, VSMC 80.5%->47.4%. Per-section neighborhood enrichment shows plaque homotypic aggregation (VSMC-VSMC +188.6, Macrophage-Macrophage +182.6 delta z vs Control) and loss of Macrophage-VSMC intermixing (-216.3). Ripley's L on largest plaque section. Case-study material for the spatial/imaging skill gap.
+Active, verified outputs and evidence boundaries are tracked in [pipeline_index.md](pipeline_index.md) and [claim_traceability.md](claim_traceability.md). Pre-review unblocked neighborhood enrichment Δz and Ripley outputs are [withdrawn and archived](../archive/pre_review_b33c1a9/README.md).

@@ -48,3 +48,35 @@ def test_precomputed_joint_embeddings_are_rejected():
     from platelet_cv.ml import cell_features
     with pytest.raises(ValueError, match='Rerun Stage 01'):
         cell_features(SimpleNamespace(uns={}))
+
+
+def test_pseudobulk_logreg_cv_and_donor_oof():
+    import numpy as np
+    from platelet_cv.ml import pseudobulk_logreg_cv, _donor_sample_weights
+    rng = np.random.default_rng(11)
+    donors = np.repeat([f'D{i}' for i in range(6)], [10, 20, 30, 10, 20, 30])
+    y = np.where(np.isin(donors, ['D0', 'D1', 'D2']), 'NPR', 'PR')
+    X = rng.poisson(3, size=(len(y), 12))
+    X[y == 'PR', :3] += 10
+    rows, oof = pseudobulk_logreg_cv(X, y, donors, n_splits=3, pos_label='PR',
+                                     n_genes=8, n_pcs=4, min_cells=2, return_oof=True)
+    assert len(rows) == 3 and len(oof) == 6
+    assert all(r['auc'] == 1.0 for r in rows)
+    w = _donor_sample_weights(donors)
+    assert np.isclose(w.mean(), 1.0)
+    # Each donor's total weight is identical despite 10 vs 30 cells
+    totals = [w[donors == d].sum() for d in np.unique(donors)]
+    assert np.allclose(totals, totals[0])
+    # Held-out perturbation must not affect pseudobulk training predictions on other folds
+    X_mod = X.copy()
+    X_mod[donors == 'D0'] = 0
+    X_mod[donors == 'D0', 0] = 5
+    rows_a, oof_a = pseudobulk_logreg_cv(X, y, donors, n_splits=3, pos_label='PR',
+                                         n_genes=8, n_pcs=30, min_cells=2, return_oof=True)
+    rows_b, oof_b = pseudobulk_logreg_cv(X_mod, y, donors, n_splits=3, pos_label='PR',
+                                         n_genes=8, n_pcs=30, min_cells=2, return_oof=True)
+    # Fold where D0 is in test must still leave the other test donor's probability identical
+    d0_fold = next(o['fold'] for o in oof_a if o['donor'] == 'D0')
+    other_a = [o['mean_prob'] for o in oof_a if o['fold'] == d0_fold and o['donor'] != 'D0']
+    other_b = [o['mean_prob'] for o in oof_b if o['fold'] == d0_fold and o['donor'] != 'D0']
+    assert np.allclose(other_a, other_b)

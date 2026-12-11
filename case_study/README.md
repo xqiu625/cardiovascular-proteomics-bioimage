@@ -1,32 +1,45 @@
-# Exploratory cardiovascular transcriptome, proteome and spatial analysis
+# Exploratory Cardiovascular Transcriptome, Proteome & Spatial Bioimage Case Study
 
-This case study combines two separate descriptive arms: platelet RNA–protein reference concordance and vascular tissue composition. It does not establish a mechanistic link between the platelet cohort and the spatial tissue cohort. See the [project overview](../README.md), [claim ledger](../docs/claim_traceability.md) and [reproduction instructions](../docs/reproduce.md).
+This case study synthesizes two independent descriptive arms—**purified platelet multi-omics** (acute MI scRNA-seq + PaxDb reference proteomics) and **human carotid atherosclerosis spatial bioimaging** (10x Xenium + pathologist histology). It does not establish a mechanistic link between circulating platelets and carotid plaque tissue. See the [project overview](../README.md), [claim traceability ledger](../docs/claim_traceability.md), and [reproduction guide](../docs/reproduce.md).
 
 ![Overview](figures/fig0_graphical_abstract.png)
 
-## Platelet reference concordance
+## 1. Platelet Purification, Subpopulations & Reference Concordance
 
-The retained GSE269269/PaxDb result table has 6,902 shared gene symbols. Recalculation yields Spearman ρ=0.4908 and Pearson r=0.4012. RNA is a cell-weighted mean of log1p-normalized expression; protein is ln(1+ppm). The source cohort and the integrated proteome are not matched by donor, and original raw-run provenance is incomplete. These numbers describe the submitted table, not an independently reproduced raw-data analysis.
+Strict per-cell `log1p(CP10K)` gating (`min_platelet_score >= 2.0`, `>= 3` platelet markers, `max` across 17 non-platelet lineage markers `<= 3.5`, `margin >= 0.5`) isolates **1,177 purified platelets (1.27%)** from 93,002 QC-passing PBMC cells across 10 acute MI donors (5 PR, 5 NPR). All 7 Harmony/Leiden clusters express `PPBP/PF4/TMSB4X` in ~100% of cells with minimal leukocyte/RBC contamination.
 
-![Concordance](figures/fig3_rna_protein_concordance.png)
+![Platelet QC Gating and Subpopulations](figures/fig10_platelet_qc_and_subpops.png)
 
-## Descriptive tissue composition
+Across **5,316 shared genes** between purified platelet pseudobulk RNA and the integrated PaxDb platelet proteome (`ln(1 + ppm)`), concordance reaches **Spearman ρ = 0.504** and **Pearson r = 0.428** (donor-balanced RNA mean: **ρ = 0.453**, **r = 0.411**). Because GSE269269 and PaxDb are unmatched cohorts, this quantifies baseline reference agreement rather than paired proteogenomics.
 
-The retained Panel1 table records approximately 7%→34% macrophages and 81%→47% VSMC among pooled control/plaque cells. These percentages weight cells, not patients. They do not provide a patient-level confidence interval or establish that a disease causes a cellular change.
+![RNA-Protein Concordance](figures/fig3_rna_protein_concordance.png)
 
-![Composition](figures/fig1_composition_condition.png)
+## 2. Leakage-Free Donor-Disjoint Classification (PR vs. NPR)
 
-Composition within supplied anatomical compartments and the spatial overlay below use the source authors' cell labels and pathologist-annotated regions. They are retained historical descriptive figures, not newly inferred compartments or independently rerun source data.
+Stage 04 consumes raw Stage 01 QC counts directly, stratifies the 10 donors before any feature engineering, and fits HVG selection, PCA, and scaling strictly inside each training fold. Both donor-level pseudobulk L2 logistic regression (**donor OOF AUC = 0.52**) and donor-weighted binary DNN (**donor OOF AUC = 0.12**, cell-level fold mean **0.343 ± 0.244**) show null separation on `n = 10` donors—confirming no generalizable PR/NPR platelet signature is supported at this sample size.
 
-![Supplied anatomical compartments](figures/fig7_composition_by_subregion.png)
-![Cells and supplied histology](figures/fig9_spatial_map_P9.png)
+![Donor-Disjoint ML Validation](figures/fig11_ml_donor_cv.png)
 
-## Corrections and pending reruns
+## 3. Carotid Plaque Cellular Composition & Histology Overlay
 
-The previous neighborhood maps, symptomatic contrast, cross-panel Δz correlation, Ripley plot and necrotic-core gradient are [withdrawn](../archive/pre_review_b33c1a9/README.md). The earlier ML scores used a jointly fitted representation and are also withdrawn as validation results.
+In Panel 1 (`120,164` cells across 16 sections; 4 Control patients and 12 Plaque patients, including 4 paired Control/Plaque patients), macrophages rise from **6.9% → 34.0%** of pooled cells (patient median **5.7% → 27.4%**, paired median shift **+13.3%**, MWU `q_BH = 0.009`), while VSMCs decline from **80.5% → 47.4%** (patient median **83.8% → 55.7%**, paired median shift **−22.4%**, MWU `q_BH = 0.079`).
 
-The corrected code uses section-restricted neighborhood permutations, outputs per-section results, and labels pooled z-score contrasts as descriptive. The point-pattern code uses type-specific counts and a common tissue window, with an explicit random-label envelope; it does not use L>0 as a clustering criterion. PR/NPR classifiers select genes and fit PCA inside donor folds. No corrected cohort-level results are claimed until those jobs run with verified inputs.
+![Control vs Plaque Composition](figures/fig1_composition_condition.png)
 
-Both Xenium panels use adjacent sections of the same samples and share 111 core genes. Their agreement can assess technical consistency, not independent biological replication. Histological regions were defined by a cardiovascular pathologist and transferred to Xenium images; the analysis is therefore not based purely on molecular data. These design details and the centroid conversion factor come from the [original deposit](https://zenodo.org/records/17526248).
+Overlaying calibrated Xenium centroids (`× 0.2125 µm/px`) with pathologist-annotated polygons in `Panel1_P9_Pl` (`n = 17,470` cells) and summarizing across plaque subregions confirms macrophage enrichment in the necrotic core (`NC`, 50.6%) and fibrous cap (`FC`, 50.5%), versus VSMC dominance in `Media` (79.8%) and `Intima` (63.0%).
 
-The recorded historical HPC paths no longer existed when checked on 2026-12-11. No replacement 302038 directory was found in the two checked project roots. Raw-data reruns, original provenance recovery and the units of `dist_to_NC` remain outstanding.
+![Plaque Subregion Composition](figures/fig7_composition_by_subregion.png)
+![Xenium Spatial Map Panel1_P9_Pl](figures/fig9_spatial_map_P9.png)
+
+## 4. Section-Restricted Neighborhood Enrichment & Ripley Envelopes
+
+Computing Delaunay graphs and permutations strictly within `original_sample` and quantifying size-invariant `log2(O/E)` per section highlights stronger Macrophage–VSMC segregation in Plaque (patient median `−0.32 → −1.00`, MWU `p = 0.013`, `q_BH = 0.21`, exploratory) while illustrating how pooled `Δz` is inflated by unequal cell counts (`N`). Single-section `L(r) − r` curves are evaluated against a 95% pointwise tissue-conditioned random-label envelope rather than zero.
+
+![Spatial Neighborhood Enrichment](figures/fig2_descriptive_delta.png)
+![Ripley Conditional Random-Label Envelope](figures/fig5_ripley_label_envelope.png)
+
+## Provenance & Methodological Limits
+
+- All pre-review ML AUCs, unblocked neighborhood Δz plots, uncentered Ripley outputs, and `dist_to_NC` gradient claims remain [withdrawn and archived](../archive/pre_review_b33c1a9/README.md).
+- Both Xenium panels measure adjacent 5 µm sections sharing 111 core genes; cross-panel consistency is technical, not independent cohort replication.
+- Cell types and histological regions come from the [original Zenodo 17526248 deposit](https://zenodo.org/records/17526248); `dist_to_NC` remains excluded pending empirical polygon-distance unit verification.

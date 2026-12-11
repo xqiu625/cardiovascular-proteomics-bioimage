@@ -20,4 +20,10 @@ def test_harmony_failure_is_not_silently_published(monkeypatch):
     assert 'integration' not in a.uns
     with pytest.raises(ValueError, match='Unsupported'):
         integrate(a, {'integration': {'method': 'scvi'}})
-    assert integrate(a, {'integration': {'method': 'pca'}}).uns['integration']['rep'] == 'X_pca'
+    seen_seeds = {}
+    def rec_neighbors(adata, **kw): seen_seeds['neighbors'] = kw.get('random_state')
+    def rec_umap(adata, **kw): seen_seeds['umap'] = kw.get('random_state')
+    scanpy.pp.neighbors = rec_neighbors
+    scanpy.tl.umap = rec_umap
+    assert integrate(a, {'random_seed': 7, 'integration': {'method': 'pca'}}).uns['integration']['rep'] == 'X_pca'
+    assert seen_seeds == {'neighbors': 7, 'umap': 7}

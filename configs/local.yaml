@@ -1,4 +1,4 @@
-# 302038 local overrides (laptop). Small subsets + local paths for plumbing runs.
+# Local overrides (laptop/workstation). Paths resolve relative to the repository root.
 env: local
 paths:
   data_root: data

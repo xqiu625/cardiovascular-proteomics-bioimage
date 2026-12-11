@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --job-name=302038_05_proteomics
+#SBATCH --job-name=platelet_cv_05_proteomics
 #SBATCH --partition=epyc
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

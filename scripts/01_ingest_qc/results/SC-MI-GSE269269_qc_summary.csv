@@ -1,0 +1,2 @@
+dataset,n_input,n_after_qc,n_platelet_gated,platelet_fraction,out
+SC-MI-GSE269269,95621,93002,1177,0.012655641814154534,SC-MI-GSE269269.qc.h5ad

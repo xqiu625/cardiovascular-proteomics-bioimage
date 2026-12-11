@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --job-name=302038_04_ml_severity_outcome
+#SBATCH --job-name=platelet_cv_04_ml_severity_outcome
 #SBATCH --partition=epyc
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

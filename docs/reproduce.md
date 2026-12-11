@@ -1,6 +1,6 @@
-# Reproduce the corrected pipeline
+# Reproduce the pipeline
 
-The code is runnable once the inputs below are restored. No corrected full-cohort rerun is included in the December 2026 repair. Historical source files and the recorded `/bigdata/godziklab/shared/Xinru/302038` environment were unavailable when checked. Do not interpret a passing test suite as raw-data replication.
+All active stages (Stages 01–06 and Stage 08 + region overlay) have been executed end-to-end from raw public inputs with verified SHA-256 completion manifests (`make audit`). Pre-review outputs remain archived unchanged under `archive/pre_review_b33c1a9/`. Use the commands below to reproduce the full workflow from raw downloads.
 
 ## Environment and paths
 
@@ -14,7 +14,7 @@ make test
 make smoke
 ```
 
-`configs/local.yaml` reads `data/` relative to the repository. For HPC, edit only the current `paths.data_root` in `configs/hpcc.yaml`, and activate an environment containing the declared dependencies. Squidpy is pinned to 1.8.2 for its audited section-permutation API. Runtime manifests record the exact other installed versions; a fully locked historical environment is not available.
+`configs/local.yaml` reads `data/` relative to the repository. For HPC, edit only the current `paths.data_root` in `configs/hpcc.yaml`, and activate an environment containing the declared dependencies. Squidpy `>=1.8.0` is required for the audited `library_key` section-permutation API. Runtime manifests record the exact installed versions for every completed stage.
 
 Expected input layout:
 

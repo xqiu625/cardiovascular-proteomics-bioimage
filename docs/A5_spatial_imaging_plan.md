@@ -1,6 +1,6 @@
 > Planning/background document. Proposed aims and tools below are not completed results. The current implemented scope and pending reruns are recorded in [pipeline_index.md](pipeline_index.md).
 
-# 302038 — Aim A5 analysis plan (spatial / imaging cardiovascular arm)
+# Aim A5 analysis plan (spatial / imaging cardiovascular arm)
 
 **Optional scope:** cardiovascular *tissue* (heart/artery), added to build bioimage +
 spatial-statistics capability. Design mirrors the lymphoma-grade analysis in Meyer-Bender 2026

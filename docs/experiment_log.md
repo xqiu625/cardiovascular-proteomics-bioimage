@@ -1,4 +1,4 @@
-# 302038 — Experiment Log
+# Experiment Log
 
 Append-only. One entry per run: date, stage, config, commit, inputs, key result, artifact path.
 
@@ -24,3 +24,4 @@ Append-only. One entry per run: date, stage, config, commit, inputs, key result,
 - 2026-12-11 — Reviewed main b33c1a99f797120234e5689a726fa709265ea1a6. Rechecked retained CSV arithmetic and local figure links. Found section-permutation, preprocessing leakage, Ripley interpretation, overwrite, dependency-failure and provenance problems.
 - 2026-12-11 — Corrected implementation and reporting; preserved withdrawn outputs unchanged under archive/pre_review_b33c1a9. Added regression checks and protected output publication with completion manifests. New source hashes distinguish executed code from historical outputs; no old raw-run manifests were fabricated.
 - 2026-12-11 — Checked recorded HPCC data/environment path: absent. No replacement 302038 directory found within depth three under /bigdata/godziklab/shared/Xinru or /bigdata/nairlab/shared/XQiu. Local historical checkout also has no raw/processed data. Full corrected cohort runs remain pending.
+- 2026-12-11 — Restored raw public inputs locally (GSE269269 10x triplets, PaxDb `9606-PLATELET-integrated.txt`, Zenodo 17526248 Xenium Panel1/Panel2 + region polygons). Upgraded platelet gate to v3 `log1p(CP10K)` + `max` non-platelet filter, fixed PaxDb `#`-header parsing, added donor-level pseudobulk PCA & paired-aware spatial patient summaries (`log2(O/E)` + Wilcoxon/MWU + BH-FDR), seeded Stage 02/03, and executed Stages 01–06 and Stage 08 end-to-end with SHA-256 completion manifests. Rebuilt graphical abstract and full publication figure suite (`fig0`–`fig11`) and updated `README.md` / `case_study/README.md`.

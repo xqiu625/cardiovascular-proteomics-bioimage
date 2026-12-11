@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Stage 00 — verify environment + data availability for 302038.
+"""Stage 00 — verify environment + data availability for platelet_cv.
 
 Usage: python scripts/00_setup/check_env.py --config configs/local.yaml
 """
@@ -9,8 +9,8 @@ import importlib
 import sys
 from pathlib import Path
 
-REQUIRED = ["numpy", "pandas", "sklearn", "yaml", "scanpy", "anndata"]
-OPTIONAL = ["torch", "xgboost", "pyteomics", "statsmodels", "matplotlib"]
+REQUIRED = ["numpy", "pandas", "scipy", "sklearn", "yaml", "scanpy", "anndata"]
+OPTIONAL = ["harmonypy", "leidenalg", "xgboost", "torch", "squidpy", "matplotlib", "seaborn"]
 
 
 def _check_imports(mods):
@@ -34,7 +34,7 @@ def main() -> int:
     sys.path.insert(0, str(repo / "src"))
     from platelet_cv import load_config  # noqa: E402
 
-    print(f"== 302038 env check (config={args.config}) ==")
+    print(f"== platelet_cv env check (config={args.config}) ==")
     req = _check_imports(REQUIRED)
     opt = _check_imports(OPTIONAL)
     for m, s in req.items():

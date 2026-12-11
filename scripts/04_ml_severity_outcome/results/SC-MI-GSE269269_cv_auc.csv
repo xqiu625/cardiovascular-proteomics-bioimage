@@ -1,0 +1,11 @@
+model,fold,n_test_cells,n_genes,train_donors,test_donors,positive_label,auc
+dnn,0,182,2000,"NPR1,NPR2,NPR3,NPR5,PR1,PR2,PR3,PR5","NPR4,PR4",plaque_rupture,0.49431042330450614
+dnn,1,135,2000,"NPR2,NPR3,NPR4,NPR5,PR1,PR3,PR4,PR5","NPR1,PR2",plaque_rupture,0.14860539551897578
+dnn,2,710,2000,"NPR1,NPR2,NPR4,NPR5,PR1,PR2,PR4,PR5","NPR3,PR3",plaque_rupture,0.6952137998056365
+dnn,3,49,2000,"NPR1,NPR2,NPR3,NPR4,PR2,PR3,PR4,PR5","NPR5,PR1",plaque_rupture,0.2414965986394558
+dnn,4,101,2000,"NPR1,NPR3,NPR4,NPR5,PR1,PR2,PR3,PR4","NPR2,PR5",plaque_rupture,0.13672814755412993
+pseudobulk_logreg,0,182,2000,"NPR1,NPR2,NPR3,NPR5,PR1,PR2,PR3,PR5","NPR4,PR4",plaque_rupture,0.0
+pseudobulk_logreg,1,135,2000,"NPR2,NPR3,NPR4,NPR5,PR1,PR3,PR4,PR5","NPR1,PR2",plaque_rupture,0.0
+pseudobulk_logreg,2,710,2000,"NPR1,NPR2,NPR4,NPR5,PR1,PR2,PR4,PR5","NPR3,PR3",plaque_rupture,1.0
+pseudobulk_logreg,3,49,2000,"NPR1,NPR2,NPR3,NPR4,PR2,PR3,PR4,PR5","NPR5,PR1",plaque_rupture,1.0
+pseudobulk_logreg,4,101,2000,"NPR1,NPR3,NPR4,NPR5,PR1,PR2,PR3,PR4","NPR2,PR5",plaque_rupture,0.0

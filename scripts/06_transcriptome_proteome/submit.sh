@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --job-name=302038_06_transcriptome_proteome
+#SBATCH --job-name=platelet_cv_06_transcriptome_proteome
 #SBATCH --partition=epyc
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

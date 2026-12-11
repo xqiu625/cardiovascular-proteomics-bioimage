@@ -44,7 +44,7 @@ def main() -> int:
     if not interim.is_absolute():
         interim = repo / interim
     interim = interim / "interim"
-    results_csv = Path(__file__).resolve().parents[1] / "results" / "qc_summary.csv"
+    resdir = Path(__file__).resolve().parents[1] / "results"
 
     print(f"[Stage 01] dataset={args.dataset} config={args.config}")
     print(f"           QC params: {cfg.get('qc', {})}")
@@ -55,15 +55,34 @@ def main() -> int:
 
     cfg.setdefault("paths", {})["data_root"] = str(interim.parent)
     out_h5ad = interim / f"{args.dataset}.qc.h5ad"
-    results_csv = results_csv.with_name(f"{args.dataset}_qc_summary.csv")
-    inputs = sorted((interim.parent / "raw" / "GSE269269").glob("*.gz"))
+    results_csv = resdir / f"{args.dataset}_qc_summary.csv"
+    donor_csv = resdir / f"{args.dataset}_donor_qc.csv"
+    diag_csv = resdir / f"{args.dataset}_gating_sample.csv"
+    from platelet_cv.io import raw_input_files
     from platelet_cv.outputs import publish_run
-    with publish_run([out_h5ad, results_csv], cfg, inputs,
+    inputs = raw_input_files(args.dataset, interim.parent)
+    with publish_run([out_h5ad, results_csv, donor_csv, diag_csv], cfg, inputs,
                      out_h5ad.with_suffix(".manifest.json")) as staged:
-        adata, summary = run_qc(load_raw(args.dataset, cfg), cfg)
+        adata, summary, diagnostics = run_qc(load_raw(args.dataset, cfg), cfg)
         adata.write_h5ad(staged[out_h5ad])
-        pd.DataFrame([{ "dataset": args.dataset, **summary, "out": str(out_h5ad)}]).to_csv(
+        pd.DataFrame([{"dataset": args.dataset, **summary, "out": out_h5ad.name}]).to_csv(
             staged[results_csv], index=False)
+        if "sample" in diagnostics.columns:
+            donor_df = diagnostics.groupby(["sample", "condition"], observed=True).agg(
+                n_after_qc=("passed_platelet_gate", "size"),
+                n_platelet_gated=("passed_platelet_gate", "sum"),
+                platelet_fraction=("passed_platelet_gate", "mean"),
+                median_platelet_score=("platelet_score", "median"),
+                median_non_platelet_max=("non_platelet_max", "median"),
+            ).reset_index()
+        else:
+            donor_df = pd.DataFrame([summary])
+        donor_df.to_csv(staged[donor_csv], index=False)
+        # Save all gated cells + a deterministic 4,000-cell background sample for QC scatter diagnostics
+        gated_diag = diagnostics[diagnostics["passed_platelet_gate"]]
+        bg_diag = diagnostics[~diagnostics["passed_platelet_gate"]]
+        bg_sub = bg_diag.sample(n=min(4000, len(bg_diag)), random_state=cfg.get("random_seed", 42))
+        pd.concat([gated_diag, bg_sub], ignore_index=False).to_csv(staged[diag_csv], index=False)
     print(f"           wrote {out_h5ad}  summary={summary}")
     return 0
 

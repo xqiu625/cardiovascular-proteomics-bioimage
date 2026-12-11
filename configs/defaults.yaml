@@ -1,16 +1,20 @@
-# 302038 default parameters. Overlaid by configs/local.yaml or configs/hpcc.yaml.
+# Default pipeline parameters. Overlaid by configs/local.yaml or configs/hpcc.yaml.
 # Environment-specific paths live in the env files; scientific parameters live here.
 
 random_seed: 42
 
-# Stage 01 — ingest + QC of platelet single-cell cohorts
+# Stage 01 — ingest + per-cell QC + normalized platelet-identity gating
 qc:
-  min_genes: 200
+  min_genes: 100
   max_pct_mito: 20
   min_cells: 3
-  # platelet-identity gate (keep PPBP/PF4/ITGA2B-high, deplete leukocyte contaminants)
+  # Per-cell log1p(CP10K) platelet-identity gate (no cross-cell stats -> leakage-free for Stage 04)
   platelet_markers: [PPBP, PF4, ITGA2B, GP9, TUBB1]
-  leukocyte_markers: [PTPRC, CD3E, CD14, CD19, NKG7]
+  leukocyte_markers: [PTPRC, CD3E, CD3D, CD14, LYZ, S100A8, S100A9, CD19, CD79A, MS4A1, NKG7, GNLY, GZMA, CLC, HBA1, HBA2, HBB]
+  min_platelet_score: 2.0
+  min_platelet_markers: 3
+  max_non_platelet_score: 3.5
+  gate_margin: 0.5
 
 # Stage 02 — integration / batch correction across cohorts
 integration:

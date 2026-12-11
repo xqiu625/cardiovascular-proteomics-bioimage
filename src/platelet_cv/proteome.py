@@ -9,16 +9,41 @@ import numpy as np
 
 def read_proteome_table(path, gene_col: str, value_col: str, sep=None,
                         log: bool = True, agg: str = "max"):
-    """Parse a proteome abundance table -> Series(index=gene_symbol, value=abundance)."""
+    """Parse a proteome abundance table -> Series(index=gene_symbol, value=abundance).
+
+    Handles standard tables as well as PaxDb-style files where metadata lines start
+    with `#` and the column header itself may be prefixed with `#` (e.g. `#gene_name\\t...`).
+    """
+    from pathlib import Path
     import pandas as pd
-    path = str(path)
-    if path.endswith((".xlsx", ".xls")):
-        df = pd.read_excel(path)
+    path_str = str(path)
+    if path_str.endswith((".xlsx", ".xls")):
+        df = pd.read_excel(path_str)
     else:
         if sep is None:
-            sep = "\t" if path.endswith((".tsv", ".txt")) else ","
-        df = pd.read_csv(path, sep=sep, comment="#")
+            sep = "\t" if path_str.endswith((".tsv", ".txt")) else ","
+        header_names = None
+        with Path(path_str).open("r", encoding="utf-8", errors="replace") as fh:
+            last_comment = None
+            for raw_line in fh:
+                stripped = raw_line.strip()
+                if not stripped:
+                    continue
+                if stripped.startswith("#"):
+                    last_comment = stripped.lstrip("#").strip()
+                else:
+                    first_data = [c.strip() for c in stripped.split(sep)]
+                    if gene_col not in first_data and last_comment is not None:
+                        cand = [c.strip() for c in last_comment.split(sep)]
+                        if gene_col in cand and value_col in cand:
+                            header_names = cand
+                    break
+        if header_names is not None:
+            df = pd.read_csv(path_str, sep=sep, comment="#", header=None, names=header_names)
+        else:
+            df = pd.read_csv(path_str, sep=sep, comment="#")
     df = df[[gene_col, value_col]].copy()
+    df[gene_col] = df[gene_col].astype(str).str.strip()
     df[value_col] = pd.to_numeric(df[value_col], errors="coerce")
     df = df.dropna()
     if not np.isfinite(df[value_col]).all() or (df[value_col] < 0).any():
@@ -27,11 +52,20 @@ def read_proteome_table(path, gene_col: str, value_col: str, sep=None,
     return np.log1p(s) if log else s
 
 
-def pseudobulk_transcriptome(adata):
-    """Mean (log-normalized) expression per gene across cells -> Series(gene->value)."""
+def pseudobulk_transcriptome(adata, donor_key: str | None = None):
+    """Mean (log-normalized) expression per gene across cells (or equally weighted donors)."""
     import pandas as pd
-    X = adata.X
-    mean = np.asarray(X.mean(axis=0)).ravel()
+    if donor_key is None:
+        X = adata.X
+        mean = np.asarray(X.mean(axis=0)).ravel()
+        return pd.Series(mean, index=list(adata.var_names))
+    if donor_key not in adata.obs:
+        raise ValueError(f"Missing donor column: {donor_key}")
+    donor_means = []
+    for _, idx in adata.obs.groupby(donor_key, observed=True).indices.items():
+        sub = adata.X[idx]
+        donor_means.append(np.asarray(sub.mean(axis=0)).ravel())
+    mean = np.mean(donor_means, axis=0)
     return pd.Series(mean, index=list(adata.var_names))
 
 

@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --job-name=302038_01_ingest_qc
+#SBATCH --job-name=platelet_cv_01_ingest_qc
 #SBATCH --partition=epyc
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

@@ -1,6 +1,18 @@
-"""Dataset loaders for 302038 (scanpy/anndata imported lazily)."""
+"""Dataset loaders for cardiovascular platelet cohorts (scanpy/anndata imported lazily)."""
 from __future__ import annotations
 from pathlib import Path
+
+
+def raw_input_files(dataset_id: str, data_root) -> list[Path]:
+    """Return sorted raw input files for `dataset_id` under `data_root`."""
+    data_root = Path(data_root)
+    if dataset_id in ("SC-MI-GSE269269", "GSE269269"):
+        raw_dir = data_root / "raw" / "GSE269269"
+        files = sorted(raw_dir.glob("*_matrix.mtx.gz")) + sorted(raw_dir.glob("*_features.tsv.gz")) + sorted(raw_dir.glob("*_barcodes.tsv.gz"))
+        if not files:
+            raise FileNotFoundError(f"no 10x triplet files under {raw_dir}")
+        return sorted(files)
+    raise NotImplementedError(f"raw_input_files('{dataset_id}') is not implemented.")
 
 
 def read_gse269269(raw_dir):

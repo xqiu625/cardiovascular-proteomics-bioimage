@@ -1,6 +1,6 @@
 > Historical candidate registry. This file contains planning notes, not a list of completed analyses. Current input contracts and evidence status are in [data_contracts.md](data_contracts.md) and [claim_traceability.md](claim_traceability.md). Historical "used in runs" notes below lack original run manifests. The retained PaxDb-derived CSV has 7,931 rows; the older 7,930 claim was not independently recovered from raw data.
 
-# 302038 — Data Sources (candidate public datasets)
+# Data Sources (candidate public datasets)
 
 Registered 2026-07-24. **Only datasets with a real, verifiable accession + citation are listed as
 usable.** Confidence: HIGH = accession + citation confirmed; MEDIUM = paper real but accession
@@ -41,7 +41,7 @@ the paper. Accessions cross-checked against the author repo
 | E-MTAB-10026 | CITE/scRNA PBMC | Stephenson 2021, Nat Med — COMBAT (33879890) | COVID-19 + HC | 10x 5' + CITE | ~130 | High | multimodal (ArrayExpress) |
 | GSE151263 | scRNA-seq PBMC | Jiang 2020 — ARDS signature | ARDS/COVID-19 | 10x | small | Med-High | anchor |
 | GSE163668 | scRNA-seq PBMC | Combes 2021, Cell (33713619) | COVID-19 severe | 10x | multi | High | **author repo labels COVID, not sepsis** |
-| GSE167363 | scRNA-seq PBMC | fatal-sepsis scRNA (Jiang 2021) | **Sepsis (fatal/survivor)** | 10x | ~10 | High | the sepsis arm (also a local /302017/ file) |
+| GSE167363 | scRNA-seq PBMC | fatal-sepsis scRNA (Jiang 2021) | **Sepsis (fatal/survivor)** | 10x | ~10 | High | the sepsis arm |
 | GSE142016 | scRNA-seq | Nakano — SLE neutrophil diversity | **SLE** | 10x | multi | High | the SLE arm |
 | EGAS00001004571 | scRNA-seq | Schulte-Schrepping 2020, Cell (32810438) | COVID-19 severe | 10x/BD | large | High | **EGA controlled access** |
 | (portal) Bernardes 2020, Immunity | scRNA/multi-omics | Bernardes 2020 (MK response) | COVID-19 | 10x | longitudinal | Med | FastGenomics portal; no GEO |

@@ -60,19 +60,28 @@ def publish_run(paths, cfg, inputs, manifest):
         def stored_path(p):
             p = Path(p)
             return str(p.relative_to(repo)) if p.is_relative_to(repo) else str(p)
-        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True)
+        git_commit, git_dirty = None, None
+        try:
+            revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True)
+            if revision.returncode == 0:
+                git_commit = revision.stdout.strip() or None
+            status = subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True, text=True)
+            if status.returncode == 0:
+                git_dirty = bool(status.stdout.strip())
+        except OSError:
+            pass
         source_files = list((repo / "src").rglob("*.py")) + list((repo / "scripts").rglob("*.py"))
         source_files += list((repo / "case_study/scripts").glob("*.py"))
         packages = {}
         for package in ("numpy", "pandas", "scipy", "scikit-learn", "scanpy", "anndata",
-                        "harmonypy", "squidpy", "xgboost", "torch", "matplotlib"):
+                        "harmonypy", "leidenalg", "squidpy", "xgboost", "torch", "matplotlib"):
             try:
                 packages[package] = version(package)
             except PackageNotFoundError:
                 pass
         record = {"completed_utc": datetime.now(timezone.utc).isoformat(),
                   "command": sys.argv, "config": cfg, "python": sys.version,
-                  "git_commit": revision.stdout.strip() or None,
+                  "git_commit": git_commit, "git_dirty": git_dirty,
                   "source_sha256": {str(p.relative_to(repo)): file_hash(p) for p in sorted(source_files)},
                   "packages": packages, "inputs_sha256": {stored_path(p): digest for p, digest in input_hashes.items()},
                   "outputs_sha256": {stored_path(p): file_hash(staged[p]) for p in paths}}

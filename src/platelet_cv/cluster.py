@@ -9,7 +9,8 @@ from typing import Sequence
 def cluster(adata, cfg: dict, key_added: str = "subpop"):
     import scanpy as sc
     res = float(cfg.get("clustering", {}).get("resolution", 0.6))
-    sc.tl.leiden(adata, resolution=res, key_added=key_added)
+    seed = int(cfg.get("random_seed", 42))
+    sc.tl.leiden(adata, resolution=res, key_added=key_added, random_state=seed)
     return adata
 
 

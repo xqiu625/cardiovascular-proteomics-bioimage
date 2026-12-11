@@ -32,9 +32,15 @@ def main() -> int:
                      resdir / f"{args.dataset}.manifest.json") as staged:
         verify_manifest(source.with_suffix(".manifest.json"), required_output=source)
         verify_manifest(Path(args.proteome_csv).with_suffix(".manifest.json"), required_output=args.proteome_csv)
-        rna = pseudobulk_transcriptome(ad.read_h5ad(source))
+        adata = ad.read_h5ad(source)
+        rna = pseudobulk_transcriptome(adata)
         prot = pd.read_csv(args.proteome_csv, index_col=0).iloc[:, 0]
         merged, stats = rna_protein_concordance(rna, prot)
+        if "sample" in adata.obs:
+            rna_donor = pseudobulk_transcriptome(adata, donor_key="sample")
+            _, donor_stats = rna_protein_concordance(rna_donor, prot)
+            stats["donor_balanced_spearman_r"] = donor_stats["spearman_r"]
+            stats["donor_balanced_pearson_r"] = donor_stats["pearson_r"]
         merged.to_csv(staged[merged_csv])
         pd.DataFrame([stats]).to_csv(staged[stats_csv], index=False)
     print(f"[Stage 06] {args.dataset}: RNA-protein concordance on {stats['n_genes']} shared genes")

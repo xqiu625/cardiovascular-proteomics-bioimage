@@ -1,0 +1,130 @@
+{
+  "completed_utc": "2026-12-11T23:20:23.445361+00:00",
+  "command": [
+    "scripts/08_spatial_imaging/code/spatial_imaging.py",
+    "--config",
+    "configs/local.yaml",
+    "--panel",
+    "Panel2",
+    "--restrict",
+    "condition=Plaque",
+    "--group-col",
+    "symptomatic",
+    "--pair",
+    "asympt.,sympt."
+  ],
+  "config": {
+    "random_seed": 42,
+    "qc": {
+      "min_genes": 100,
+      "max_pct_mito": 20,
+      "min_cells": 3,
+      "platelet_markers": [
+        "PPBP",
+        "PF4",
+        "ITGA2B",
+        "GP9",
+        "TUBB1"
+      ],
+      "leukocyte_markers": [
+        "PTPRC",
+        "CD3E",
+        "CD3D",
+        "CD14",
+        "LYZ",
+        "S100A8",
+        "S100A9",
+        "CD19",
+        "CD79A",
+        "MS4A1",
+        "NKG7",
+        "GNLY",
+        "GZMA",
+        "CLC",
+        "HBA1",
+        "HBA2",
+        "HBB"
+      ],
+      "min_platelet_score": 2.0,
+      "min_platelet_markers": 3,
+      "max_non_platelet_score": 3.5,
+      "gate_margin": 0.5
+    },
+    "integration": {
+      "method": "harmony",
+      "batch_key": "sample",
+      "n_pcs": 30
+    },
+    "clustering": {
+      "resolution": 0.6
+    },
+    "ml": {
+      "n_splits": 5,
+      "n_genes": 2000,
+      "n_pcs": 30
+    },
+    "outputs": {
+      "overwrite": true
+    },
+    "env": "local",
+    "paths": {
+      "data_root": "data"
+    },
+    "compute": {
+      "n_jobs": 4
+    }
+  },
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "git_commit": "55f8edabfa677bafc34702de5e80a5a64bbdf21c",
+  "git_dirty": true,
+  "source_sha256": {
+    "case_study/scripts/generate_fig0_graphical_abstract.py": "0eb6f9765ecbb3e4f01ed4301af1560cb8526fd27b81082c4b667a542aec4e0b",
+    "scripts/00_setup/check_env.py": "8c26baa62fa4f69e38fcc6319508654904939eaaa3c506ae655de9ce8d54a9da",
+    "scripts/01_ingest_qc/code/ingest_qc.py": "b5a485a92ae95310bba8eeff76496e13a224b2aa26323c5a806737a68769c38d",
+    "scripts/02_integration/code/integrate.py": "7d52d97fa1017d62dece5a9296ecfba93840435da654850bd8742cbf88b9afcd",
+    "scripts/03_subpopulations/code/subpop.py": "cfb4cc4246e3e68d02cd0d194058b1fe223d7587dd5737dcf5095bb304b8f3f9",
+    "scripts/04_ml_severity_outcome/code/ml_severity.py": "8eca09ca9fa667a9320b9cc5cf3537797f53d8a981876b87e4a853596ae0af76",
+    "scripts/05_proteomics/code/proteome_ingest.py": "0467885988f593e413d6006dfb95d5d31343748ff8dbc4395728d3bb551341ab",
+    "scripts/06_transcriptome_proteome/code/integrate_rna_prot.py": "e5f986c4952daf6d22b157008d7e90ae99636d6479ef5979440d83dc6fb297ca",
+    "scripts/08_spatial_imaging/code/make_figures.py": "d1256bd4559054c2016f407f43b7469dd19d5932fbcc478975eb60315ba03bf4",
+    "scripts/08_spatial_imaging/code/region_analysis.py": "98b8e48611160ea675dabcb2f2312ded2cacb55e7485cdb30206bd74d71e6ca0",
+    "scripts/08_spatial_imaging/code/spatial_imaging.py": "b53abb2c4dadcf3b93c160d1306641b1c73188d0b685385a2fe9a697be6eb53b",
+    "scripts/99_audit/audit.py": "b616cad4143298985653f3447d1b1c60df32eb421b565d1be6ac5860cddae017",
+    "src/platelet_cv/__init__.py": "f423dac9ad3d39f0e40ac6287f15dfb0c7a158378c8ea583d42d41e372e69379",
+    "src/platelet_cv/cluster.py": "2a4a301b64fb596dbda07e18461fa81e378623bebdb894118ab38e72a408489f",
+    "src/platelet_cv/config.py": "d4cf66fde7317b80987591d0f0d2fea22b6d8d498961b4df231048b694f897cb",
+    "src/platelet_cv/integration.py": "90dd30fd3fe093ac4474e59d74179e3a5dda4e4f0d3ddd0eaa4fc91a1ec41600",
+    "src/platelet_cv/io.py": "ad0cacfe8f272ede676c33cda3d98153e967d8dad03c7fa06fc954a432c82c36",
+    "src/platelet_cv/ml.py": "19143a83d9078c031c68c2105a6ce15c41a65965f8d511a56850717837270d40",
+    "src/platelet_cv/outputs.py": "1a5d863cc637770ed2b41cbc824fb609a4f8ad241c0111752aeaa1605dbd9473",
+    "src/platelet_cv/proteome.py": "8f96c19a35ac36079558cac0abf938b809500c4bdb933c2bc7a3e0e1b71cf966",
+    "src/platelet_cv/qc.py": "56381969e1fdc100219b825613675d0ee9efbf5efa928a6eaba0069d38c9952e",
+    "src/platelet_cv/spatial.py": "982c1b20bfb6a86c326e3e9030f3225b57c50cc2f9078188294c4b70566f9a34"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "scanpy": "1.11.5",
+    "anndata": "0.12.6",
+    "leidenalg": "0.10.2",
+    "squidpy": "1.8.0",
+    "matplotlib": "3.10.7"
+  },
+  "inputs_sha256": {
+    "data/raw/xenium_carotid/xenium_final_dataset/Panel2_cells_scale_10_asg_conf_0.75_final_data.h5ad": "310cc9678305257b0068e448efe6ccbe28e7873508b7f526e892796dc4d44861"
+  },
+  "outputs_sha256": {
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_composition.csv": "5f806e8ae05a515ddc2f1d713865ee1fcb4458b88b7888f412b040d2fe3ecf93",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_composition_by_section.csv": "e8fe85c8a936d224448c3614a6193f0e7c6910925be7a1c3892a87a880bc09f3",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_patient_composition_summary.csv": "8fa241a54844a3a0d3aac1adadae6a8fc936785943694e44649578a44c0ea756",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_by_section.csv": "289a2364ddbd4326cc02ea28a4e45bdbc2295dcaa92f6727a5f6f963be79536d",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_patient_nhood_log2oe_summary.csv": "c86ca1e2e17435043ea98d121cad355a77a591a977a6b2c1cc1b35e347969618",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_descriptive_delta_sympt._minus_asympt..csv": "a878d5a8833d37533814240fcb6c9bc9a203c83becb2748a3cd46bd37487d2f2",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_ripley_label_envelope_Panel2_P9_Pl.csv": "b136183b1db9ef6c6f7f0a28b5ca7f4b569c703a40337978520b2d442658514f",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_ALL.csv": "25f1163cd6ea1b091914a2c5e32f8c66fc2085d769c94ca534d2db86f92d1d71",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_asympt..csv": "ad7f79a715df954245e06efa6307e9b048ccb738964bf01d4f2b6dfb4266ea1f",
+    "scripts/08_spatial_imaging/results/SP-XENIUM-CAROTID_Panel2_in_Plaque_symptomatic_nhood_z_sympt..csv": "755422f7e166922d30f4f0bc4291aca563701fb7d01f2568b20a97367ba1043e"
+  }
+}
