@@ -121,19 +121,6 @@ See [docs/reproduce.md](docs/reproduce.md) for raw data download instructions, s
 
 ---
 
-## Audit & Provenance Notes
 
-<details>
-<summary><strong>December 2026 Review Resolution & Withdrawn Pre-Review Outputs</strong></summary>
-
-- Earlier pre-review ML AUCs (jointly fitted PCA), unblocked cross-section neighborhood Δz (`+188.6 / +182.6 / −216.3`), uncentered Ripley `L > 0` plots, and `dist_to_NC` gradient claims are [withdrawn and archived unchanged](archive/pre_review_b33c1a9/README.md).
-- All active tables and figures in this repository were regenerated end-to-end from raw public inputs with verified SHA-256 completion manifests; see [docs/claim_traceability.md](docs/claim_traceability.md) and [docs/review_resolution_20261211.md](docs/review_resolution_20261211.md).
-- Cross-panel Xenium agreement (`Panel 1` vs. `Panel 2`) reflects technical consistency on adjacent sections sharing 111 core genes, not independent cohort replication. Cell segmentation, labels, and histological regions are supplied by the original deposit authors.
-- Stage 04 local verification ran `dnn` and `pseudobulk_logreg`; `xgboost` is supported via `--models xgboost,dnn,pseudobulk_logreg` when `xgboost` is installed.
-- Future work (not implemented here): cross-disease platelet atlas, clinical outcome modeling, segmentation benchmarks, and Stage 07 target prioritization.
-
-</details>
-
-See the full [case study](case_study/README.md) for detailed biological interpretation and statistical boundaries.
 
 **Xinru Qiu** · UCR School of Medicine · [GitHub](https://github.com/xqiu625) · xinru.qiu@ucr.edu
